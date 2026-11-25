@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===================== SEO میٹا ٹیگز ===================== -->
+    <title>InterviewCrest — AI Voice & Chat Interview Practice Across 30+ Industries</title>
+    <meta name="description" content="Rehearse realistic job interviews across 30+ industries including IT, healthcare, engineering, finance, marketing, and business. Practice one focused question at a time with Alex and get an honest 0–100 scorecard.">
+    <meta name="keywords" content="AI mock interview, interview practice platform, voice interview simulator, technical and behavioral interview prep, InterviewCrest">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://interviewcrest.com/">
+
+    <meta property="og:title" content="InterviewCrest — Precision AI Interview Practice">
+    <meta property="og:description" content="Practice live one-on-one interviews across 30+ fields, face realistic follow-ups, and uncover exact skill gaps with an honest 0–100 scorecard.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://interviewcrest.com/">
+    <meta property="og:image" content="https://interviewcrest.com/static/logo.png">
+
+    <!-- بلٹ اِن SVG فیویکون -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M32 6L35 13L42 16L35 19L32 26L29 19L22 16L29 13Z' fill='%2338BDF8'/%3E%3Cpath d='M13 24L32 18L51 24V38C51 47 42.5 53.5 32 57C21.5 53.5 13 47 13 38V24Z' fill='none' stroke='%233B82F6' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M20 40L27 31L33 37L39 30L44 39' fill='none' stroke='%2338BDF8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- @interviewcrest برانڈ فونٹس -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Google Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "InterviewCrest",
+      "url": "https://interviewcrest.com/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "description": "AI voice and chat mock interview simulator built for candidates across 30+ industries including IT, healthcare, engineering, business, finance, marketing, and more."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which industries and roles does InterviewCrest support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "InterviewCrest supports 30+ industries including IT, Healthcare, Engineering, Finance, Business Management, Marketing, Legal, Education, Aviation, Architecture, Supply Chain, and more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is InterviewCrest different from asking a general AI chatbot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "InterviewCrest conducts a live spoken or chat interview one short question at a time, asks adaptive follow-ups, and grades your full transcript strictly from 0 to 100."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to my interview transcript after I leave?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your conversation stays in temporary session memory only during your active interview and is automatically cleared when you finish, refresh, or close the browser tab."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        crest: '#3B82F6',
+                        glass: '#F8FAFC',
+                        spark: '#38BDF8',
+                        slateink: '#475569',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes wave {
+            0%, 100% { height: 8px; }
+            50% { height: 26px; }
+        }
+        .wave-bar {
+            width: 4px;
+            height: 8px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #3B82F6, #38BDF8);
+        }
+        .speaking .wave-bar:nth-child(1) { animation: wave 0.85s infinite ease-in-out 0.0s; }
+        .speaking .wave-bar:nth-child(2) { animation: wave 0.85s infinite ease-in-out 0.12s; }
+        .speaking .wave-bar:nth-child(3) { animation: wave 0.85s infinite ease-in-out 0.24s; }
+        .speaking .wave-bar:nth-child(4) { animation: wave 0.85s infinite ease-in-out 0.12s; }
+        .speaking .wave-bar:nth-child(5) { animation: wave 0.85s infinite ease-in-out 0.0s; }
+
+        /* ===================== Alex Character Animation States ===================== */
+        @keyframes avatar-idle-float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-4px) scale(1.01); }
+        }
+        .avatar-idle {
+            animation: avatar-idle-float 4.5s ease-in-out infinite;
+        }
+
+        @keyframes avatar-speaking-ring {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); transform: scale(1.02); }
+            50% { box-shadow: 0 0 0 16px rgba(56, 189, 248, 0); transform: scale(1); }
+        }
+        .avatar-speaking {
+            animation: avatar-speaking-ring 1.3s infinite ease-in-out;
+            border-color: #38BDF8 !important;
+        }
+
+        @keyframes avatar-listening-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); transform: scale(1.01); }
+            50% { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); transform: scale(1); }
+        }
+        .avatar-listening {
+            animation: avatar-listening-pulse 1.2s infinite ease-in-out;
+            border-color: #10B981 !important;
+        }
+
+        @keyframes avatar-thinking-shimmer {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); filter: brightness(1); }
+            50% { box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); filter: brightness(1.1); }
+        }
+        .avatar-thinking {
+            animation: avatar-thinking-shimmer 1.5s infinite ease-in-out;
+            border-color: #F59E0B !important;
+        }
+
+        @keyframes mouth-move {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(2.2); }
+        }
+        .avatar-mouth-moving {
+            transform-origin: 80px 88px;
+            animation: mouth-move 0.3s infinite ease-in-out;
+        }
+
+        @keyframes mic-live-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+            50% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+        }
+        .mic-active {
+            animation: mic-live-pulse 1.1s infinite;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+
+        @media print {
+            header, #resultActions { display: none !important; }
+            body { background: #FFFFFF !important; }
+        }
+    </style>
+</head>
+
+<body class="bg-glass text-navy font-sans antialiased selection:bg-crest selection:text-white overflow-x-hidden">
+
+    <!-- ڈائریکٹ فائل کھولنے کی وارننگ -->
+    <div id="fileProtocolBanner" class="hidden bg-amber-50 border-b border-amber-300 text-amber-900 text-xs text-center py-2 px-4 font-medium">
+        ⚠️ Please open this app via <strong>http://127.0.0.1:8000</strong> so all pages, logo, and voice features work properly.
+    </div>
+
+    <!-- ===================== نیویگیشن بار (بڑا واضح لوگو + موبائل مینو) ===================== -->
+    <header class="bg-navy text-white border-b border-slate-800 sticky top-0 z-40 min-h-[76px] sm:min-h-[88px] flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full py-2 flex items-center justify-between">
+            <a href="/" onclick="navigateHome(event)" class="flex items-center gap-2.5 py-1 shrink-0">
+                <img src="/static/logo.png" alt="InterviewCrest Logo" class="h-14 sm:h-16 lg:h-20 w-auto object-contain"
+                     onerror="this.style.display='none'; document.getElementById('fallbackLogo').classList.remove('hidden');">
+                <div id="fallbackLogo" class="hidden flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center">
+                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                            <path d="M18 3L20 7.5L24.5 9.5L20 11.5L18 16L16 11.5L11.5 9.5L16 7.5L18 3Z" fill="#38BDF8"/>
+                            <path d="M7 13L18 9L29 13V22C29 27.5 24 31.5 18 33.5C12 31.5 7 27.5 7 22V13Z" stroke="#3B82F6" stroke-width="2.2" stroke-linejoin="round"/>
+                            <path d="M11 23L15.5 17.5L19 21L22.5 17L25 22" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="font-heading text-2xl font-extrabold tracking-tight text-white">Interview<span class="text-crest">Crest</span></span>
+                </div>
+            </a>
+
+            <!-- ڈیسک ٹاپ نیویگیشن لنکس -->
+            <nav id="navHomeLinks" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#how-it-works" onclick="navigateToSection(event, '#how-it-works')" class="hover:text-white transition">How It Works</a>
+                <a href="#roles" onclick="navigateToSection(event, '#roles')" class="hover:text-white transition">Any Role</a>
+                <a href="#articles" onclick="navigateToSection(event, '#articles')" class="hover:text-white transition">Guides</a>
+                <a href="#pricing" onclick="navigateToSection(event, '#pricing')" class="hover:text-white transition">Pricing</a>
+                <a href="#faq" onclick="navigateToSection(event, '#faq')" class="hover:text-white transition">FAQ</a>
+
+                <!-- Logged Out Auth Buttons -->
+                <div id="navAuthButtons" class="flex items-center gap-3 pl-3 border-l border-slate-800">
+                    <button type="button" onclick="openAuthModal('login')" class="text-slate-300 hover:text-white font-medium px-3.5 py-2 rounded-lg hover:bg-slate-800 transition">
+                        Log In
+                    </button>
+                    <button type="button" onclick="openAuthModal('signup')" class="bg-crest hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- Logged In User Account Link (Clean Notion/Linear/Stripe style) -->
+                <div id="navUserPill" class="hidden items-center gap-3 pl-3 border-l border-slate-800">
+                    <a href="/dashboard" class="text-sm font-medium text-slate-300 hover:text-white transition">
+                        Dashboard
+                    </a>
+                    <a href="/dashboard" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 transition" title="Go to Dashboard">
+                        <span class="w-7 h-7 rounded-full bg-crest text-white font-bold flex items-center justify-center text-xs font-mono" id="navUserInitial">U</span>
+                        <span id="navUserName" class="font-medium text-sm text-slate-100">User</span>
+                        <span id="navProLabel" class="hidden text-[10px] font-mono text-slate-400 font-semibold uppercase">PRO</span>
+                    </a>
+                    <button type="button" onclick="handleLogout()" class="text-xs text-slate-400 hover:text-red-400 font-medium transition">
+                        Log Out
+                    </button>
+                </div>
+            </nav>
+
+            <!-- موبائل کنٹرولز -->
+            <div id="mobileHomeControls" class="flex md:hidden items-center gap-2">
+                <div id="mobileAuthGuest" class="flex items-center gap-1.5">
+                    <button type="button" onclick="openAuthModal('login')" class="text-slate-300 hover:text-white text-xs px-2.5 py-1.5 rounded-lg border border-slate-700">
+                        Log In
+                    </button>
+                    <button type="button" onclick="openAuthModal('signup')" class="bg-crest hover:bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                        Sign Up
+                    </button>
+                </div>
+                <div id="mobileAuthUser" class="hidden items-center gap-1.5">
+                    <span id="mobileUserName" class="text-xs font-semibold text-slate-200"></span>
+                    <button type="button" onclick="handleLogout()" class="text-xs text-red-400 hover:text-red-300 px-2 py-1">
+                        Log Out
+                    </button>
+                </div>
+                <button type="button" onclick="toggleMobileMenu()" class="p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200" aria-label="Menu">
+                    ☰
+                </button>
+            </div>
+
+            <!-- لائیو انٹرویو روم کے کنٹرولز -->
+            <div id="navInterviewControls" class="hidden items-center gap-2.5 sm:gap-4">
+                <div class="hidden sm:flex items-center gap-2 bg-slate-800/90 px-3 py-1.5 rounded-full text-xs border border-slate-700">
+                    <span class="w-2 h-2 rounded-full bg-spark animate-pulse"></span>
+                    <span id="navRoleBadge" class="font-medium text-slate-100">Role</span>
+                    <span class="text-slate-500">|</span>
+                    <span id="interviewTimer" class="font-mono text-spark">00:00</span>
+                </div>
+
+                <button type="button" onclick="toggleVoiceOutput()" id="voiceToggleBtn"
+                    class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-spark border border-slate-700 transition text-xs sm:text-sm font-medium">
+                    🔊 Voice On
+                </button>
+
+                <!-- Voice Speed Control (Default 1.0x natural pace) -->
+                <button type="button" onclick="cycleVoiceSpeed()" id="voiceSpeedBtn" title="Voice Speed (1.0x, 1.25x, 1.5x)"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 font-mono text-xs font-semibold transition">
+                    1.0x
+                </button>
+
+                <button type="button" onclick="finishInterview()" id="endBtn"
+                    class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition shadow">
+                    End & Get Score
+                </button>
+            </div>
+        </div>
+
+        <!-- موبائل ڈراپ ڈاؤن مینو -->
+        <div id="mobileMenuDrawer" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-2.5 text-sm text-slate-200">
+            <div id="mobileDrawerAuthGuest" class="flex items-center gap-2 pb-3 mb-2 border-b border-slate-800">
+                <button type="button" onclick="openAuthModal('login'); closeMobileMenu();" class="flex-1 py-2 text-center text-xs font-semibold rounded-lg border border-slate-700 text-slate-200">
+                    Log In
+                </button>
+                <button type="button" onclick="openAuthModal('signup'); closeMobileMenu();" class="flex-1 py-2 text-center text-xs font-semibold rounded-lg bg-crest text-white">
+                    Sign Up Free
+                </button>
+            </div>
+            <div id="mobileDrawerAuthUser" class="hidden pb-3 mb-2 border-b border-slate-800 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-300">
+                    <a href="/dashboard" class="hover:text-white">Signed in as <strong id="drawerUserName" class="text-white underline"></strong></a>
+                    <button type="button" onclick="handleLogout()" class="text-red-400 font-medium">Log Out</button>
+                </div>
+                <a href="/dashboard" class="block w-full py-2 text-center text-xs font-semibold rounded-lg bg-slate-800 text-spark border border-slate-700 hover:bg-slate-700 transition">
+                    Go to User Dashboard →
+                </a>
+            </div>
+            <a href="#how-it-works" onclick="navigateToSection(event, '#how-it-works'); closeMobileMenu();" class="block py-1.5 hover:text-white">How It Works</a>
+            <a href="#roles" onclick="navigateToSection(event, '#roles'); closeMobileMenu();" class="block py-1.5 hover:text-white">Any Role</a>
+            <a href="#articles" onclick="navigateToSection(event, '#articles'); closeMobileMenu();" class="block py-1.5 hover:text-white">Articles & Guides</a>
+            <a href="#pricing" onclick="navigateToSection(event, '#pricing'); closeMobileMenu();" class="block py-1.5 hover:text-white">Pricing</a>
+            <a href="#faq" onclick="navigateToSection(event, '#faq'); closeMobileMenu();" class="block py-1.5 hover:text-white">FAQ</a>
+            <a href="/contact" class="save-scroll-link block py-1.5 text-spark font-medium">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- ===================== سیشن سیٹ اپ ماڈل ===================== -->
+    <div id="setupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target === this) closeSetupModal()">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeSetupModal()" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slateink flex items-center justify-center font-bold transition" aria-label="Close">
+                ✕
+            </button>
+
+            <div class="mb-5">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-crest">Live Practice Setup</span>
+                <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-navy mt-2">Configure Your Interview</h2>
+                <p class="text-xs text-slateink mt-1">Customize your target role, seniority level, and focus area so Alex simulates your exact panel.</p>
+            </div>
+
+            <!-- Article-Based Practice Banner -->
+            <div id="articlePracticeBanner" class="hidden mb-4 p-3 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2 overflow-hidden">
+                    <span class="font-mono text-[10px] uppercase font-bold text-crest bg-white px-2 py-0.5 rounded border border-blue-200 shrink-0">Guide Mode</span>
+                    <span id="articlePracticeTitle" class="font-semibold text-navy truncate">Practicing Guide</span>
+                </div>
+                <button type="button" onclick="clearArticlePractice()" class="text-slate-500 hover:text-navy text-xs font-semibold px-2 py-1 rounded hover:bg-blue-100 transition shrink-0">✕ Clear</button>
+            </div>
+
+            <form onsubmit="event.preventDefault(); startInterview();" class="space-y-4">
+                <!-- 1. Role Input & Quick Picks -->
+                <div>
+                    <label for="jobRoleInput" class="block text-xs font-semibold text-navy mb-1.5">Target Job Title or Field *</label>
+                    <input type="text" id="jobRoleInput" required placeholder="e.g., Python Developer, Financial Analyst, Civil Engineer, Product Manager..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white transition">
+                    
+                    <!-- Quick-Pick Chips -->
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <span class="text-[10px] text-slate-400 font-mono py-0.5">Quick picks:</span>
+                        <button type="button" onclick="quickPickRole('Software Engineer')" class="text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-crest px-2 py-0.5 rounded-md transition font-medium">Software Engineer</button>
+                        <button type="button" onclick="quickPickRole('Financial Analyst')" class="text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-crest px-2 py-0.5 rounded-md transition font-medium">Financial Analyst</button>
+                        <button type="button" onclick="quickPickRole('Civil Project Engineer')" class="text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-crest px-2 py-0.5 rounded-md transition font-medium">Civil Engineer</button>
+                        <button type="button" onclick="quickPickRole('Product Manager')" class="text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-crest px-2 py-0.5 rounded-md transition font-medium">Product Manager</button>
+                        <button type="button" onclick="quickPickRole('Data Scientist')" class="text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-crest px-2 py-0.5 rounded-md transition font-medium">Data Scientist</button>
+                    </div>
+                </div>
+
+                <!-- Language Selector (English / اردو) -->
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1.5">Interview Language *</label>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <button type="button" id="langBtnEn" onclick="setInterviewLanguage('en')"
+                            class="lang-choice-btn py-2.5 px-3 rounded-xl border-2 border-crest bg-blue-50 font-bold text-crest transition flex items-center justify-center gap-1.5">
+                            <span>English</span>
+                            <span class="text-[10px] font-mono text-slate-400 font-normal">(Default)</span>
+                        </button>
+                        <button type="button" id="langBtnUr" onclick="setInterviewLanguage('ur')"
+                            class="lang-choice-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-white font-medium text-slateink hover:border-crest transition flex items-center justify-center gap-1.5 font-urdu text-sm">
+                            <span>اردو (Urdu)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Seniority Level (5 choices) -->
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1.5">Seniority Level *</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                        <button type="button" onclick="setLevel('Intern / Fresh Graduate', this)" class="level-btn py-2 px-2 rounded-xl border border-slate-200 bg-white font-medium text-slateink hover:border-crest transition text-center">Intern / Fresh</button>
+                        <button type="button" onclick="setLevel('Junior (1–2 yrs)', this)" class="level-btn py-2 px-2 rounded-xl border border-slate-200 bg-white font-medium text-slateink hover:border-crest transition text-center">Junior (1–2 yrs)</button>
+                        <button type="button" onclick="setLevel('Mid-Level (3–5 yrs)', this)" class="level-btn py-2 px-2 rounded-xl border-2 border-crest bg-blue-50 font-bold text-crest transition text-center">Mid-Level (3–5 yrs)</button>
+                        <button type="button" onclick="setLevel('Senior (5+ yrs)', this)" class="level-btn py-2 px-2 rounded-xl border border-slate-200 bg-white font-medium text-slateink hover:border-crest transition text-center">Senior (5+ yrs)</button>
+                        <button type="button" onclick="setLevel('Lead / Executive', this)" class="level-btn py-2 px-2 rounded-xl border border-slate-200 bg-white font-medium text-slateink hover:border-crest transition text-center col-span-2 sm:col-span-1">Lead / Executive</button>
+                    </div>
+                </div>
+
+                <!-- 3. Interview Style / Focus -->
+                <div>
+                    <label for="interviewStyleSelect" class="block text-xs font-semibold text-navy mb-1.5">Interview Style / Focus</label>
+                    <select id="interviewStyleSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-xs sm:text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white transition">
+                        <option value="Balanced Mix (General + Role-Specific)" selected>Balanced Mix (General Behavioral + Role-Specific Technical)</option>
+                        <option value="Technical & Domain Deep-Dive">Technical & Domain Deep-Dive (Algorithms, Principles & Trade-offs)</option>
+                        <option value="Behavioral & HR Fit">Behavioral & HR Fit (STAR Method: Leadership, Conflicts & Failures)</option>
+                        <option value="Practical Scenarios & Problem Solving">Practical Scenarios & Problem Solving (Incident & Crisis Scenarios)</option>
+                    </select>
+                </div>
+
+                <!-- 4. Key Skills / Topics / Job Description (Optional) -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="focusDetailsInput" class="text-xs font-semibold text-navy">
+                            Key Skills, Topics, or Job Requirements <span class="text-slate-400 font-normal">(Optional)</span>
+                        </label>
+                        <span id="focusCharCount" class="font-mono text-[10px] text-slate-400">0/600</span>
+                    </div>
+                    <textarea id="focusDetailsInput" rows="2" maxlength="600" oninput="updateFocusCharCount(this)"
+                        placeholder="Paste key skills, job requirements, or topics you want Alex to test (e.g., Python, SQL, project deadlines, client handling)..."
+                        class="w-full px-3.5 py-2 rounded-xl bg-glass border border-slate-300 text-xs text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white resize-none leading-relaxed"></textarea>
+                </div>
+
+                <button type="submit" id="startBtn"
+                    class="w-full bg-crest hover:bg-blue-600 text-white font-heading font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 text-sm mt-3">
+                    <span>Enter Interview Room</span>
+                    <span>→</span>
+                </button>
+
+                <p id="setupError" class="text-red-600 text-xs mt-2 text-center hidden"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================== ماڈرن ملٹی-آپشن Auth Modal ===================== -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target === this) closeAuthModal()">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 sm:p-8 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slateink flex items-center justify-center font-bold transition" aria-label="Close">
+                ✕
+            </button>
+
+            <!-- Main Auth View (Tabs + Forms) -->
+            <div id="authMainView">
+                <div class="mb-5 text-center">
+                    <span class="font-heading text-xl font-extrabold tracking-tight text-navy">Interview<span class="text-crest">Crest</span></span>
+                    <h2 id="authModalTitle" class="font-heading text-2xl font-extrabold text-navy mt-2">Create Free Account</h2>
+                    <p id="authModalSubtitle" class="text-xs text-slateink mt-1">Get 3 daily practice sessions, adaptive follow-ups, and full 0–100 scorecards.</p>
+                </div>
+
+                <!-- Social Logins (Google & Facebook) -->
+                <div class="space-y-2.5 mb-5">
+                    <button type="button" onclick="handleSocialAuth('google')" class="w-full flex items-center justify-center gap-3 py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition shadow-sm">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                        </svg>
+                        <span>Continue with Google</span>
+                    </button>
+                    <button type="button" onclick="handleSocialAuth('facebook')" class="w-full flex items-center justify-center gap-3 py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition shadow-sm">
+                        <svg class="w-4 h-4 shrink-0 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        <span>Continue with Facebook</span>
+                    </button>
+                    <div id="socialNotice" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-center"></div>
+                </div>
+
+                <!-- Divider -->
+                <div class="relative flex py-1 items-center mb-4">
+                    <div class="flex-grow border-t border-slate-200"></div>
+                    <span class="flex-shrink mx-3 text-[10px] font-mono uppercase tracking-wider text-slate-400">or with email</span>
+                    <div class="flex-grow border-t border-slate-200"></div>
+                </div>
+
+                <!-- Tabs (Sign Up / Log In) -->
+                <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl mb-4 text-xs font-semibold">
+                    <button type="button" id="tabBtnSignup" onclick="switchAuthTab('signup')" class="py-2 rounded-lg bg-white text-navy shadow-sm transition">
+                        Sign Up
+                    </button>
+                    <button type="button" id="tabBtnLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-slate-500 hover:text-navy transition">
+                        Log In
+                    </button>
+                </div>
+
+                <!-- Sign Up Form -->
+                <form id="formSignup" onsubmit="event.preventDefault(); submitRegister();" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-navy mb-1">Full Name</label>
+                        <input type="text" id="regName" required placeholder="e.g. Alex Morgan"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-navy mb-1">Email Address</label>
+                        <input type="email" id="regEmail" required placeholder="name@example.com"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-navy mb-1">Phone Number <span class="text-slate-400 font-normal">(Optional)</span></label>
+                        <input type="tel" id="regPhone" placeholder="+92 300 1234567"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-navy mb-1">Password <span class="text-slate-400 font-normal">(Min 6 chars)</span></label>
+                        <input type="password" id="regPassword" required minlength="6" placeholder="••••••••"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                    </div>
+                    <button type="submit" id="regSubmitBtn"
+                        class="w-full bg-crest hover:bg-blue-600 text-white font-heading font-bold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 text-sm mt-2">
+                        <span>Create Free Account & Verify</span>
+                        <span>→</span>
+                    </button>
+                </form>
+
+                <!-- Log In Form -->
+                <form id="formLogin" onsubmit="event.preventDefault(); submitLogin();" class="space-y-3.5 hidden">
+                    <div id="loginPasswordFields" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-navy mb-1">Email Address</label>
+                            <input type="email" id="loginEmail" required placeholder="name@example.com"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-semibold text-navy">Password</label>
+                                <button type="button" onclick="togglePasswordlessLogin(true)" class="text-[11px] text-crest hover:underline">
+                                    Sign in with Email OTP instead
+                                </button>
+                            </div>
+                            <input type="password" id="loginPassword" placeholder="••••••••"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                        </div>
+                        <button type="submit" id="loginSubmitBtn"
+                            class="w-full bg-crest hover:bg-blue-600 text-white font-heading font-bold py-3 rounded-xl transition shadow text-sm">
+                            Log In
+                        </button>
+                    </div>
+
+                    <!-- Passwordless Email OTP Login View -->
+                    <div id="loginOtpFields" class="space-y-3.5 hidden">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-semibold text-navy">Email Address for Code</label>
+                                <button type="button" onclick="togglePasswordlessLogin(false)" class="text-[11px] text-crest hover:underline">
+                                    ← Use Password
+                                </button>
+                            </div>
+                            <input type="email" id="loginOtpEmail" placeholder="name@example.com"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                        </div>
+                        <button type="button" onclick="submitLoginOtpRequest()" id="loginOtpRequestBtn"
+                            class="w-full bg-crest hover:bg-blue-600 text-white font-heading font-bold py-3 rounded-xl transition shadow text-sm">
+                            Send Login Code
+                        </button>
+                    </div>
+                </form>
+
+                <p id="authAlert" class="text-xs text-center mt-3 hidden p-2.5 rounded-lg"></p>
+            </div>
+
+            <!-- OTP Verification View -->
+            <div id="authOtpView" class="hidden text-center">
+                <div class="w-12 h-12 bg-blue-50 text-crest rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">
+                    ✉️
+                </div>
+                <h3 class="font-heading text-xl font-extrabold text-navy">Enter Verification Code</h3>
+                <p class="text-xs text-slateink mt-1.5 mb-5 leading-relaxed">
+                    We sent a 6-digit code to <strong id="otpEmailTarget" class="text-navy font-semibold"></strong>.
+                </p>
+
+                <div class="mb-4">
+                    <input type="text" id="otpCodeInput" maxlength="6" inputmode="numeric" placeholder="000000"
+                        class="w-48 mx-auto text-center font-mono text-2xl tracking-[0.4em] font-bold px-4 py-3 rounded-xl bg-glass border-2 border-slate-300 text-navy focus:outline-none focus:ring-2 focus:ring-crest focus:border-crest focus:bg-white"
+                        onkeydown="if(event.key==='Enter') submitVerifyOTP()">
+                </div>
+
+                <button type="button" onclick="submitVerifyOTP()" id="verifyOtpBtn"
+                    class="w-full bg-crest hover:bg-blue-600 text-white font-heading font-bold py-3 rounded-xl transition shadow text-sm">
+                    Verify & Unlock Account
+                </button>
+
+                <div class="flex items-center justify-between text-xs mt-4 pt-3 border-t border-slate-100 text-slate-500">
+                    <button type="button" onclick="backToAuthForm()" class="hover:text-navy transition">
+                        ← Back to form
+                    </button>
+                    <button type="button" id="resendOtpBtn" onclick="submitResendOTP()" class="text-crest hover:underline font-medium">
+                        Resend Code <span id="resendTimerText"></span>
+                    </button>
+                </div>
+
+                <p id="otpAlert" class="text-xs text-center mt-3 hidden p-2.5 rounded-lg"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== Pro Plan Waitlist Modal ===================== -->
+    <div id="waitlistModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target === this) closeWaitlistModal()">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 sm:p-8 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeWaitlistModal()" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slateink flex items-center justify-center font-bold transition" aria-label="Close">
+                ✕
+            </button>
+
+            <div class="mb-5 text-center">
+                <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">
+                    💎
+                </div>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-md">Pro Plan Early Access</span>
+                <h2 class="font-heading text-2xl font-extrabold text-navy mt-2">Join the Pro Waitlist</h2>
+                <p class="text-xs text-slateink mt-1">Get priority notification, unlimited daily practice rounds, and senior diagnostic reports when Pro launches.</p>
+            </div>
+
+            <form id="waitlistForm" onsubmit="event.preventDefault(); submitWaitlist();" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Your Email Address *</label>
+                    <input type="email" id="waitlistEmailInput" required placeholder="name@example.com"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Target Profession / Field <span class="text-slate-400 font-normal">(Optional)</span></label>
+                    <input type="text" id="waitlistFieldInput" placeholder="e.g. Senior Software Engineer, Investment Banking..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white">
+                </div>
+
+                <button type="submit" id="waitlistSubmitBtn"
+                    class="w-full bg-purple-600 hover:bg-purple-700 text-white font-heading font-bold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 text-sm mt-2">
+                    <span>Reserve My Early Access</span>
+                    <span>→</span>
+                </button>
+            </form>
+
+            <div id="waitlistFeedback" class="hidden text-center py-4">
+                <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-2 text-lg font-bold">
+                    ✓
+                </div>
+                <h3 class="font-heading font-bold text-navy text-sm" id="waitlistFeedbackTitle">You're on the list!</h3>
+                <p class="text-xs text-slateink mt-1" id="waitlistFeedbackMsg"></p>
+                <button type="button" onclick="closeWaitlistModal()" class="mt-4 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl transition">
+                    Done
+                </button>
+            </div>
+
+            <p id="waitlistAlert" class="text-xs text-center mt-3 hidden p-2.5 rounded-lg"></p>
+
+            <div class="mt-5 pt-3 border-t border-slate-100 text-center">
+                <p class="text-[11px] text-slate-400">Need immediate team or custom training? <a href="/contact" class="text-crest underline hover:text-blue-700">Contact Us</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== پیج 1: پریمیم SEO ہوم پیج ===================== -->
+    <main id="page-home">
+
+        <!-- 1. کلین ہیرو سیکشن -->
+        <section id="top" class="bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <div class="lg:col-span-6 text-left">
+                        <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight leading-[1.15] mb-5">
+                            Rehearse The Real interview <span class="text-crest">Walk In Prepared.</span>
+                        </h1>
+
+                        <p class="text-slateink text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+                            Realistic, role-specific mock interviews with turn-by-turn spoken dialogue, rubric-based feedback, and actionable coaching tailored to your exact industry.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3.5 mb-8">
+                            <button type="button" onclick="openAuthModal('signup')" id="heroPrimaryBtn"
+                                class="bg-crest hover:bg-blue-600 text-white font-heading font-bold px-7 py-3.5 rounded-xl transition shadow-lg shadow-blue-500/25 flex items-center gap-2 text-sm sm:text-base">
+                                <span>Create Free Account</span>
+                                <span>→</span>
+                            </button>
+                            <button type="button" onclick="openSetupModal()" id="heroSecondaryBtn"
+                                class="bg-white hover:bg-slate-50 text-navy font-heading font-semibold px-6 py-3.5 rounded-xl border border-slate-300 transition flex items-center gap-2 text-sm sm:text-base shadow-sm">
+                                <span>Try a Free Guest Interview</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 sm:gap-6 border-t border-slate-200/80 pt-6 max-w-md">
+                            <div>
+                                <p class="font-mono text-base sm:text-lg font-bold text-navy">1-by-1</p>
+                                <p class="text-xs text-slateink mt-0.5">Focused turn dialogue</p>
+                            </div>
+                            <div>
+                                <p class="font-mono text-base sm:text-lg font-bold text-crest">Adaptive</p>
+                                <p class="text-xs text-slateink mt-0.5">Live follow-up probing</p>
+                            </div>
+                            <div>
+                                <p class="font-mono text-base sm:text-lg font-bold text-navy">0–100</p>
+                                <p class="text-xs text-slateink mt-0.5">Strict rubric grading</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clean Light-Mode Real Session Snapshot Card -->
+                    <div class="lg:col-span-6 w-full">
+                        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xl p-5 sm:p-7 text-left space-y-4">
+                            <!-- Session Card Header -->
+                            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-crest font-bold text-xs font-mono">
+                                        IC
+                                    </div>
+                                    <div>
+                                        <p class="font-heading font-bold text-sm text-navy">Live Practice Session</p>
+                                        <p class="text-xs text-slate-400 font-mono">Product & Systems Engineer • Mid-Level</p>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-xs text-emerald-600 bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 rounded-full font-semibold">Turn 1 of 5</span>
+                            </div>
+
+                            <!-- Q&A Dialogue Excerpt -->
+                            <div class="space-y-3 text-xs sm:text-sm">
+                                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
+                                    <span class="font-mono text-[10px] uppercase font-bold text-crest tracking-wider block mb-1">Alex (Interviewer)</span>
+                                    <p class="text-navy leading-relaxed">"In your last project, how did you balance technical debt against urgent feature delivery?"</p>
+                                </div>
+                                <div class="bg-blue-50/70 border border-blue-200/70 rounded-xl p-3.5 ml-4 sm:ml-6">
+                                    <span class="font-mono text-[10px] uppercase font-bold text-blue-700 tracking-wider block mb-1">Candidate (Spoken Response)</span>
+                                    <p class="text-slate-800 leading-relaxed">"We instituted a 20% sprint buffer for critical refactoring while scoping features with strict acceptance criteria to prevent regressions."</p>
+                                </div>
+                            </div>
+
+                            <!-- Structured Feedback Snapshot -->
+                            <div class="bg-slate-50/70 border border-slate-200/90 rounded-xl p-3.5 sm:p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">Live Feedback Snippet</span>
+                                    <span class="font-mono text-xs font-bold text-emerald-600 bg-white border border-slate-200 px-2 py-0.5 rounded-md">Score: 88 / 100</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-center mb-2.5">
+                                    <div class="bg-white border border-slate-200/80 rounded-lg py-1.5 px-1">
+                                        <p class="text-[10px] font-mono text-slate-400">Structure</p>
+                                        <p class="font-mono font-bold text-xs sm:text-sm text-navy">90%</p>
+                                    </div>
+                                    <div class="bg-white border border-slate-200/80 rounded-lg py-1.5 px-1">
+                                        <p class="text-[10px] font-mono text-slate-400">Domain Depth</p>
+                                        <p class="font-mono font-bold text-xs sm:text-sm text-crest">86%</p>
+                                    </div>
+                                    <div class="bg-white border border-slate-200/80 rounded-lg py-1.5 px-1">
+                                        <p class="text-[10px] font-mono text-slate-400">Clarity</p>
+                                        <p class="font-mono font-bold text-xs sm:text-sm text-emerald-600">89%</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slateink leading-relaxed">
+                                    <strong class="text-navy font-semibold">Auditor Note:</strong> Strong use of STAR framework. Quantified the sprint capacity allocation clearly.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. نیا الٹرا-ماڈرن "Exact Feedback" ڈائیگناسٹک سیکشن -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <span class="font-mono text-xs font-semibold text-crest uppercase tracking-wider">Honest Diagnostics</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-4 leading-tight">
+                        Exact Feedback, Not Generic Praise.
+                    </h2>
+                    <p class="text-slateink text-sm sm:text-base leading-relaxed mb-6">
+                        Every response is audited for domain accuracy, concrete evidence, and structure—so you fix real weaknesses before facing a hiring panel.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                            <span class="w-7 h-7 rounded-lg bg-navy text-spark font-mono text-xs font-bold flex items-center justify-center shrink-0">01</span>
+                            <div>
+                                <p class="font-heading font-bold text-navy text-sm">Domain Precision</p>
+                                <p class="text-xs text-slateink mt-0.5">Grades factual reasoning instead of surface buzzwords.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                            <span class="w-7 h-7 rounded-lg bg-navy text-spark font-mono text-xs font-bold flex items-center justify-center shrink-0">02</span>
+                            <div>
+                                <p class="font-heading font-bold text-navy text-sm">Pinpointed Skill Gaps</p>
+                                <p class="text-xs text-slateink mt-0.5">Flags missing metrics, weak trade-offs, and unclear logic.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                            <span class="w-7 h-7 rounded-lg bg-navy text-spark font-mono text-xs font-bold flex items-center justify-center shrink-0">03</span>
+                            <div>
+                                <p class="font-heading font-bold text-navy text-sm">Follow-Up Readiness</p>
+                                <p class="text-xs text-slateink mt-0.5">Tests whether your answer holds up under a second question.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نیا جدید ڈارک/لائٹ کنٹراسٹ ڈائیگناسٹک شوکیس -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-white">
+                        <!-- ٹاپ نیوی بار -->
+                        <div class="bg-navy px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-spark"></span>
+                                <span class="font-mono text-xs font-semibold text-white tracking-wide uppercase">Diagnostic Answer Audit</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-slate-300 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">
+                                Strict Rubric • 0–100 Scale
+                            </span>
+                        </div>
+
+                        <div class="p-6 sm:p-7 space-y-5">
+                            <!-- کمزور جواب کارڈ (جدید سلیٹ + امبر انڈیکیٹر) -->
+                            <div class="rounded-xl border border-slate-200 bg-glass p-5 relative overflow-hidden">
+                                <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500"></div>
+                                <div class="flex items-center justify-between gap-3 mb-2.5 pl-2">
+                                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-700">Before • Unstructured Answer</span>
+                                    <span class="font-mono text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-md">44 / 100</span>
+                                </div>
+                                <p class="text-sm text-slateink leading-relaxed pl-2 italic">
+                                    "We had some delays last quarter, so I spoke with the team and eventually we managed to deliver the project okay."
+                                </p>
+                                <div class="flex flex-wrap gap-2 mt-3.5 pl-2">
+                                    <span class="font-mono text-[11px] text-slate-600 bg-white border border-slate-200 px-2.5 py-1 rounded-md">✕ No root cause</span>
+                                    <span class="font-mono text-[11px] text-slate-600 bg-white border border-slate-200 px-2.5 py-1 rounded-md">✕ Missing measurable impact</span>
+                                </div>
+                            </div>
+
+                            <!-- مضبوط جواب کارڈ (جدید ڈارک نیوی + سیان/بلیو ایکسنٹ) -->
+                            <div class="rounded-xl bg-gradient-to-br from-navy via-slate-900 to-slate-800 text-white p-5 relative overflow-hidden border border-slate-700">
+                                <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-spark"></div>
+                                <div class="flex items-center justify-between gap-3 mb-2.5 pl-2">
+                                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-spark">After • High-Scoring Answer</span>
+                                    <span class="font-mono text-xs font-bold text-navy bg-spark px-2.5 py-0.5 rounded-md">89 / 100</span>
+                                </div>
+                                <p class="text-sm text-slate-100 leading-relaxed pl-2">
+                                    "When our primary supplier slipped by 10 days, I split the order with a pre-vetted backup vendor, prioritized critical items, and delivered on schedule while keeping cost variance under 4%."
+                                </p>
+                                <div class="grid grid-cols-2 gap-3 mt-4 pl-2">
+                                    <div class="bg-slate-950/60 border border-slate-700/80 rounded-lg p-2.5">
+                                        <div class="flex justify-between text-[11px] font-mono mb-1">
+                                            <span class="text-slate-300">Accuracy</span>
+                                            <span class="text-spark font-bold">88%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                            <div class="bg-crest h-full rounded-full" style="width: 88%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-950/60 border border-slate-700/80 rounded-lg p-2.5">
+                                        <div class="flex justify-between text-[11px] font-mono mb-1">
+                                            <span class="text-slate-300">Clarity</span>
+                                            <span class="text-emerald-400 font-bold">91%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                            <div class="bg-emerald-400 h-full rounded-full" style="width: 91%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Any Role Quick Launcher -->
+        <section id="roles" class="py-16 sm:py-20 border-b border-slate-200 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="font-mono text-xs font-semibold text-crest uppercase tracking-wider">Universal Simulation</span>
+                    <h2 class="font-heading text-3xl font-extrabold text-navy mt-1.5 mb-3">Any Role. Any Career Path.</h2>
+                    <p class="text-sm sm:text-base text-slateink leading-relaxed">
+                        Alex adapts domain standards, seniority level, and follow-ups to whatever role you specify. Type your target title or choose a common path to begin immediately.
+                    </p>
+                </div>
+
+                <div class="bg-glass border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+                    <form onsubmit="event.preventDefault(); const v = document.getElementById('quickRoleInput').value.trim(); if(v) openSetupModal(v);" class="flex flex-col sm:flex-row gap-3 mb-6">
+                        <div class="relative flex-1">
+                            <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            <input id="quickRoleInput" type="text" placeholder="e.g. Senior Backend Engineer, Pediatric Nurse, Financial Analyst..."
+                                   class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-200 focus:border-crest focus:ring-2 focus:ring-blue-100 text-sm text-navy placeholder-slate-400 outline-none transition bg-white">
+                        </div>
+                        <button type="submit"
+                                class="px-6 py-3.5 rounded-xl bg-navy hover:bg-slate-800 text-white font-medium text-sm transition inline-flex items-center justify-center gap-2 shadow-sm shrink-0">
+                            <span>Start Practicing</span>
+                            <span>→</span>
+                        </button>
+                    </form>
+
+                    <div>
+                        <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Popular Starting Roles</div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="openSetupModal('Software Engineer')" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-crest hover:bg-blue-50 text-xs sm:text-sm font-medium text-slate-700 transition">Software Engineer</button>
+                            <button type="button" onclick="openSetupModal('Financial Analyst')" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-crest hover:bg-blue-50 text-xs sm:text-sm font-medium text-slate-700 transition">Financial Analyst</button>
+                            <button type="button" onclick="openSetupModal('Medical Officer')" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-crest hover:bg-blue-50 text-xs sm:text-sm font-medium text-slate-700 transition">Medical Officer</button>
+                            <button type="button" onclick="openSetupModal('Product Manager')" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-crest hover:bg-blue-50 text-xs sm:text-sm font-medium text-slate-700 transition">Product Manager</button>
+                            <button type="button" onclick="openSetupModal('Sales Executive')" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-crest hover:bg-blue-50 text-xs sm:text-sm font-medium text-slate-700 transition">Sales Executive</button>
+                            <button type="button" onclick="openSetupModal('Data Analyst')" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-crest hover:bg-blue-50 text-xs sm:text-sm font-medium text-slate-700 transition">Data Analyst</button>
+                            <button type="button" onclick="openSetupModal('Customer Support Specialist')" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-crest hover:bg-blue-50 text-xs sm:text-sm font-medium text-slate-700 transition">Customer Support</button>
+                            <button type="button" onclick="openSetupModal('Civil Engineer')" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-crest hover:bg-blue-50 text-xs sm:text-sm font-medium text-slate-700 transition">Civil Engineer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. How It Works -->
+        <section id="how-it-works" class="bg-white border-b border-slate-200 py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="font-mono text-xs font-semibold text-crest uppercase tracking-wider">Workflow</span>
+                    <h2 class="font-heading text-3xl font-extrabold text-navy mt-1.5 mb-3">How Your Practice Session Works</h2>
+                    <p class="text-sm sm:text-base text-slateink leading-relaxed">
+                        A focused, low-friction loop built to build muscle memory under authentic interview pressure.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <div class="bg-glass border border-slate-200 rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <span class="font-mono text-xs font-bold text-crest bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md">STEP 01</span>
+                            <h3 class="font-heading text-lg font-bold text-navy mt-5 mb-2.5">Set Your Role & Format</h3>
+                            <p class="text-sm text-slateink leading-relaxed">
+                                Choose your target title, experience tier (Junior to Lead), and interview style (Behavioral, Technical, or Mixed). Alex immediately primes the context.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-glass border border-slate-200 rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <span class="font-mono text-xs font-bold text-crest bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md">STEP 02</span>
+                            <h3 class="font-heading text-lg font-bold text-navy mt-5 mb-2.5">Speak or Type Naturally</h3>
+                            <p class="text-sm text-slateink leading-relaxed">
+                                Answer one question at a time. Turn on Hands-Free Voice to talk as you would in an actual video or onsite interview, or type if you prefer quiet practice.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-glass border border-slate-200 rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <span class="font-mono text-xs font-bold text-crest bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md">STEP 03</span>
+                            <h3 class="font-heading text-lg font-bold text-navy mt-5 mb-2.5">Review Exact Feedback</h3>
+                            <p class="text-sm text-slateink leading-relaxed">
+                                Finish whenever you are ready. Receive an objective 0–100 score, domain relevance analysis, strengths, and specific misses you can correct before your real interview.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. انٹرویو کویسچن اسٹائلز + پریمیم SEO آرٹیکلز اور گائیڈز ہب -->
+        <section id="articles" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+            <!-- کوئیک انٹرویو کویسچن فریم ورک کارڈز (SEO اور ویلیو کے لیے) -->
+            <div class="bg-navy text-white rounded-2xl p-7 sm:p-10 mb-14 shadow-xl border border-slate-800">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="font-mono text-xs font-semibold text-spark uppercase tracking-wider">Question Intelligence</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white mt-1">What Hiring Panels Actually Ask</h2>
+                    </div>
+                    <button type="button" onclick="openSetupModal()" class="self-start md:self-auto bg-crest hover:bg-blue-600 text-white text-xs font-heading font-bold px-5 py-2.5 rounded-xl transition">
+                        Practice Live Now →
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+                        <span class="font-mono text-[11px] font-bold text-spark uppercase">01 • Core Domain</span>
+                        <p class="font-heading font-bold text-base text-white mt-2 mb-2">"Explain a core concept from your field in plain terms."</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">Tests whether you truly understand fundamentals rather than repeating memorized definitions.</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+                        <span class="font-mono text-[11px] font-bold text-spark uppercase">02 • Real Scenarios</span>
+                        <p class="font-heading font-bold text-base text-white mt-2 mb-2">"Walk me through a mistake or failure you had to fix fast."</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">Measures ownership, root-cause thinking, and how you prevent repeat problems.</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+                        <span class="font-mono text-[11px] font-bold text-spark uppercase">03 • Probing Follow-Up</span>
+                        <p class="font-heading font-bold text-base text-white mt-2 mb-2">"Why did you choose that approach over the alternative?"</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">Reveals real-world trade-off judgment—the exact question that separates top candidates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- پریمیم ایڈیٹوریل آرٹیکلز گرڈ (ایڈمن پینل /admin سے منیج ہوتا ہے) -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs font-semibold text-crest uppercase tracking-wider">Knowledge Hub</span>
+                    <h2 class="font-heading text-3xl font-extrabold text-navy mt-1">Interview Preparation Articles & Guides</h2>
+                    <p class="text-slateink text-sm sm:text-base mt-2 max-w-2xl">In-depth preparation guides designed to sharpen structured answers, handle follow-up pressure, and raise your interview score.</p>
+                </div>
+            </div>
+
+            <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- SSR_ARTICLES -->
+            </div>
+        </section>
+
+        <!-- 7. پرائسنگ سیکشن -->
+        <section id="pricing" class="bg-white border-y border-slate-200 py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="font-mono text-xs font-semibold text-crest uppercase tracking-wider">Plans</span>
+                    <h2 class="font-heading text-3xl font-extrabold text-navy mt-1 mb-3">Simple, Transparent Access</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <div class="bg-glass border-2 border-crest rounded-2xl p-8 flex flex-col justify-between shadow-md">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-heading text-xl font-bold text-navy">Free Plan</h3>
+                                <span class="font-mono text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">
+                                    Active Now
+                                </span>
+                            </div>
+                            <p class="text-sm text-slateink mb-6">Full access to live voice and chat mock interviews tailored to your target profession.</p>
+                            <ul class="space-y-3 text-sm text-navy mb-8">
+                                <li class="flex items-center gap-2.5"><span class="text-crest font-bold">✓</span> All 30+ industries & seniority levels</li>
+                                <li class="flex items-center gap-2.5"><span class="text-crest font-bold">✓</span> Live voice & text interview sessions</li>
+                                <li class="flex items-center gap-2.5"><span class="text-crest font-bold">✓</span> Adaptive follow-up questions</li>
+                                <li class="flex items-center gap-2.5"><span class="text-crest font-bold">✓</span> Strict 0–100 scorecard & gap breakdown</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openSetupModal()" class="w-full bg-crest hover:bg-blue-600 text-white font-heading font-bold py-3 rounded-xl transition">
+                            Start Practicing Now
+                        </button>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-heading text-xl font-bold text-navy">Pro Plan</h3>
+                                <span class="font-mono text-xs font-bold bg-slate-100 text-slateink border border-slate-200 px-3 py-1 rounded-full">
+                                    Coming Soon
+                                </span>
+                            </div>
+                            <p class="text-sm text-slateink mb-6">Expanded tools for intensive interview sprints, saved progress, and custom job descriptions.</p>
+                            <ul class="space-y-3 text-sm text-slateink mb-8">
+                                <li class="flex items-center gap-2.5"><span class="text-slate-400 font-bold">•</span> Job description & resume-tailored sessions</li>
+                                <li class="flex items-center gap-2.5"><span class="text-slate-400 font-bold">•</span> Multi-session progress tracking</li>
+                                <li class="flex items-center gap-2.5"><span class="text-slate-400 font-bold">•</span> Rewritten model answers per question</li>
+                                <li class="flex items-center gap-2.5"><span class="text-slate-400 font-bold">•</span> Priority capacity & downloadable PDF reports</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-2.5">
+                            <button type="button" onclick="openWaitlistModal()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-heading font-bold py-3.5 rounded-xl transition shadow flex items-center justify-center gap-2 text-sm">
+                                <span>Join Pro Waitlist</span>
+                                <span>→</span>
+                            </button>
+                            <a href="/contact" class="save-scroll-link block text-center text-xs text-slate-400 hover:text-navy transition font-medium">
+                                Have custom team training needs? Contact Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FAQ سیکشن -->
+        <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 py-20">
+            <h2 class="font-heading text-3xl font-extrabold text-navy text-center mb-10">Frequently Asked Questions</h2>
+
+            <div class="space-y-3">
+                <details class="group bg-white border border-slate-200 rounded-xl p-5" open>
+                    <summary class="font-heading font-bold text-navy cursor-pointer list-none flex justify-between items-center">
+                        <span>Which industries and roles can I practice on InterviewCrest?</span>
+                        <span class="text-crest font-mono text-lg group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="text-sm text-slateink mt-3 leading-relaxed">You can practice across 30+ fields—including IT, healthcare, engineering, finance, business administration, marketing, legal, teaching, aviation, or operations—and select Junior, Mid-Level, or Senior.</p>
+                </details>
+
+                <details class="group bg-white border border-slate-200 rounded-xl p-5">
+                    <summary class="font-heading font-bold text-navy cursor-pointer list-none flex justify-between items-center">
+                        <span>How does the live conversation flow work?</span>
+                        <span class="text-crest font-mono text-lg group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="text-sm text-slateink mt-3 leading-relaxed">Alex opens by asking your name, then conducts the session one short, direct question at a time in clear English. Each follow-up adapts to what you actually answered.</p>
+                </details>
+
+                <details class="group bg-white border border-slate-200 rounded-xl p-5">
+                    <summary class="font-heading font-bold text-navy cursor-pointer list-none flex justify-between items-center">
+                        <span>How is my 0–100 interview score calculated?</span>
+                        <span class="text-crest font-mono text-lg group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="text-sm text-slateink mt-3 leading-relaxed">When you click "End & Get Score," your complete conversation transcript is graded strictly on domain accuracy and communication clarity, highlighting both real strengths and exact mistakes.</p>
+                </details>
+
+                <details class="group bg-white border border-slate-200 rounded-xl p-5">
+                    <summary class="font-heading font-bold text-navy cursor-pointer list-none flex justify-between items-center">
+                        <span>Is my interview conversation stored permanently?</span>
+                        <span class="text-crest font-mono text-lg group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="text-sm text-slateink mt-3 leading-relaxed">No. Your transcript exists only in temporary memory during your live session and is automatically cleared when you finish, refresh, or close the browser tab.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- 9. ملٹی کالم فوٹر (بڑے لوگو اور Scroll-Preserve لنکس کے ساتھ) -->
+        <footer class="bg-navy text-slate-300 border-t border-slate-800 pt-14 pb-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
+                <div>
+                    <img src="/static/logo.png" alt="InterviewCrest" class="h-14 sm:h-16 w-auto object-contain mb-3 -ml-1"
+                         onerror="this.style.display='none'; document.getElementById('footerFallbackLogo').classList.remove('hidden');">
+                    <div id="footerFallbackLogo" class="hidden font-heading text-xl font-extrabold text-white mb-3">
+                        Interview<span class="text-crest">Crest</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Precision AI voice and chat interview rehearsal across 30+ industries, built to replace guesswork with honest feedback.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-xs font-bold uppercase tracking-wider text-white mb-4">Platform</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><button type="button" onclick="openSetupModal()" class="hover:text-white transition">Start Session</button></li>
+                        <li><a href="#how-it-works" onclick="navigateToSection(event, '#how-it-works')" class="hover:text-white transition">How It Works</a></li>
+                        <li><a href="#roles" onclick="navigateToSection(event, '#roles')" class="hover:text-white transition">Any Role</a></li>
+                        <li><a href="#articles" onclick="navigateToSection(event, '#articles')" class="hover:text-white transition">Articles & Guides</a></li>
+                        <li><a href="#pricing" onclick="navigateToSection(event, '#pricing')" class="hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-xs font-bold uppercase tracking-wider text-white mb-4">Company & Legal</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="/about" class="save-scroll-link hover:text-white transition">About Us</a></li>
+                        <li><a href="/contact" class="save-scroll-link hover:text-white transition">Contact Us</a></li>
+                        <li><a href="/privacy-policy" class="save-scroll-link hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="/terms" class="save-scroll-link hover:text-white transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-xs font-bold uppercase tracking-wider text-white mb-4">Direct Contact</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li>
+                            <span class="text-xs text-slate-500 block">Email</span>
+                            <a href="mailto:shahfaisalkhan090909@gmail.com" class="hover:text-white transition break-all">shahfaisalkhan090909@gmail.com</a>
+                        </li>
+                        <li class="pt-1">
+                            <span class="text-xs text-slate-500 block">WhatsApp</span>
+                            <a href="https://wa.me/923279069438" target="_blank" rel="noopener" class="hover:text-white transition">+92 327 9069438</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>© 2026 InterviewCrest.com • All rights reserved.</p>
+                <p>Built for structured interview readiness across all professions.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================== پیج 2: ایڈوانس انٹرویو روم ===================== -->
+    <section id="page-interview" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+        <!-- ٹاپ سیشن انفارمیشن اور کنٹرول بار -->
+        <div class="mb-4 bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 text-white shadow-xl flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-crest/20 text-spark border border-crest/40">
+                    <span class="w-2 h-2 rounded-full bg-spark animate-ping"></span>
+                    <span id="sessionRoleBadge">Target Role</span>
+                </span>
+                <span id="sessionStyleBadge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    Balanced Mix
+                </span>
+                <span id="sessionLangBadge" class="hidden items-center px-2.5 py-0.5 rounded-md text-xs font-urdu font-bold bg-emerald-950/70 border border-emerald-700 text-emerald-300">
+                    اردو
+                </span>
+                <span id="questionCounter" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    Answers: 0
+                </span>
+            </div>
+
+            <!-- ہینڈز فری اسٹیٹس اور کوئیک ایکشنز -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="handsFreeIndicator" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-slate-800/90 text-slate-300 border border-slate-700 transition">
+                    <span id="handsFreeDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+                    <span id="handsFreeText">🎙️ Hands-Free: Standby</span>
+                </div>
+
+                <label class="flex items-center gap-1 text-xs text-slate-300">
+                    <span class="font-mono text-[11px] hidden lg:inline text-slate-400">Accent:</span>
+                    <select id="voiceAccentSelect" onchange="updateRecognitionLanguage()" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200 font-medium focus:outline-none focus:ring-1 focus:ring-crest">
+                        <option value="en-IN" selected>English (South Asia)</option>
+                        <option value="en-PK">English (Pakistan)</option>
+                        <option value="en-GB">English (UK)</option>
+                        <option value="en-US">English (US)</option>
+                        <option value="ur-PK">Urdu (Pakistan - ur-PK)</option>
+                    </select>
+                </label>
+
+                <button type="button" onclick="openEndConfirmModal()" id="endSessionTopBtn"
+                    class="bg-red-600/90 hover:bg-red-600 text-white text-xs font-semibold px-3 sm:px-4 py-1.5 rounded-xl transition shadow-sm flex items-center gap-1.5">
+                    <span>End & Score</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- مین انٹرویو لے آؤٹ: بایاں Alex کریکٹر اسٹیج + دایاں چیٹ و کمپوزر -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 h-auto min-h-0">
+
+            <!-- بایاں پینل: AI انٹرویور کریکٹر اسٹیج (Alex) -->
+            <aside class="lg:col-span-5 bg-gradient-to-b from-navy via-slate-900 to-slate-950 text-white rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-2xl border border-slate-800 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-56 h-56 bg-crest/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- اسٹیج ہیڈر -->
+                <div class="flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-mono bg-slate-800/90 text-spark border border-slate-700 px-3 py-1 rounded-full font-semibold">
+                            ALEX • LEAD INTERVIEWER
+                        </span>
+                    </div>
+                    <div id="aiStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono border border-slate-700 bg-slate-800/80 text-emerald-400 transition-all">
+                        <span id="aiStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="aiStatusBadge">Ready</span>
+                    </div>
+                </div>
+
+                <!-- اینیمیٹڈ کریکٹر ایواٹار اسٹیج -->
+                <div class="flex flex-col items-center text-center my-4 lg:my-6 relative z-10">
+                    <div id="aiAvatarFrame" class="avatar-idle w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 border-4 border-crest/70 flex items-end justify-center overflow-hidden shadow-2xl mb-4 transition-all duration-300">
+                        <svg class="w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40" viewBox="0 0 160 160" fill="none">
+                            <circle cx="80" cy="80" r="76" fill="#1E293B"/>
+                            <path d="M26 160C28 124 48 110 80 110C112 110 132 124 134 160H26Z" fill="#0F172A"/>
+                            <path d="M62 110L80 140L98 110H62Z" fill="#F8FAFC"/>
+                            <path d="M76 118L80 142L84 118L80 113L76 118Z" fill="#3B82F6"/>
+                            <path d="M52 114L70 144L62 112Z" fill="#1E293B"/>
+                            <path d="M108 114L90 144L98 112Z" fill="#1E293B"/>
+                            <rect x="70" y="92" width="20" height="22" rx="8" fill="#E2B99B"/>
+                            <ellipse cx="48" cy="70" rx="5.5" ry="9" fill="#DDB090"/>
+                            <ellipse cx="112" cy="70" rx="5.5" ry="9" fill="#DDB090"/>
+                            <rect x="109" y="65" width="6" height="10" rx="3" fill="#38BDF8"/>
+                            <path d="M50 64C50 44 62 34 80 34C98 34 110 44 110 64C110 86 96 101 80 101C64 101 50 86 50 64Z" fill="#F1C9AB"/>
+                            <path d="M48 63C47 41 60 27 81 27C102 27 113 40 112 63C109 50 102 44 92 43C84 42 74 44 65 44C56 44 51 50 48 63Z" fill="#1E293B"/>
+                            <path d="M61 59C64 57 69 57 72 59" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M88 59C91 57 96 57 99 59" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+                            <rect x="57" y="62" width="19" height="12" rx="4" stroke="#334155" stroke-width="2.2" fill="#FFFFFF" fill-opacity="0.12"/>
+                            <rect x="84" y="62" width="19" height="12" rx="4" stroke="#334155" stroke-width="2.2" fill="#FFFFFF" fill-opacity="0.12"/>
+                            <line x1="76" y1="68" x2="84" y2="68" stroke="#334155" stroke-width="2.2"/>
+                            <circle cx="66.5" cy="68" r="2.6" fill="#0F172A"/>
+                            <circle cx="93.5" cy="68" r="2.6" fill="#0F172A"/>
+                            <circle cx="67.5" cy="67" r="0.8" fill="#FFFFFF"/>
+                            <circle cx="94.5" cy="67" r="0.8" fill="#FFFFFF"/>
+                            <path d="M80 68V78C80 79.5 78.5 80.5 77 80.5" stroke="#C99B7B" stroke-width="2" stroke-linecap="round"/>
+                            <!-- متحرک منہ جو بولتے وقت حرکت کرتا ہے -->
+                            <path id="alexMouth" d="M72 86C75.5 89.5 84.5 89.5 88 86" stroke="#7C4A3A" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- صوتی لہروں کا ویژولائزر -->
+                    <div id="voiceWave" class="flex items-center justify-center gap-1.5 h-7 mb-3">
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                    </div>
+
+                    <!-- موجودہ سوال کارڈ -->
+                    <div class="w-full bg-slate-900/95 border border-slate-700/80 rounded-xl p-4 text-left shadow-md">
+                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-800">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-spark font-bold">Current Question</span>
+                            <button type="button" onclick="replayCurrentQuestion()" class="text-xs font-mono text-slate-400 hover:text-white transition flex items-center gap-1">
+                                <span>↺</span> Replay Question
+                            </button>
+                        </div>
+                        <p id="liveSubtitle" class="text-slate-100 text-sm leading-relaxed">Connecting to Alex...</p>
+                    </div>
+                </div>
+
+                <!-- ہینڈز فری ٹپ اور اسسٹنس -->
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-xl p-3 text-xs text-slate-300 leading-relaxed relative z-10 flex items-start gap-2.5">
+                    <span class="text-base">🎙️</span>
+                    <div>
+                        <strong class="text-white">Hands-Free Coaching:</strong> Click the mic once to start speaking. Alex automatically pauses listening while talking, then resumes automatically for you.
+                    </div>
+                </div>
+            </aside>
+
+            <!-- دایاں پینل: لائیو بات چیت و کمپوزر -->
+            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl flex flex-col shadow-lg overflow-hidden min-h-[550px] lg:h-[620px]">
+                <!-- روم ہیڈر -->
+                <div class="px-4 sm:px-5 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <h2 class="font-heading font-bold text-sm text-navy">Dialogue History</h2>
+                    </div>
+                    <span class="text-xs font-mono text-slateink">Turn-by-turn AI Evaluation</span>
+                </div>
+
+                <!-- چیٹ کنٹینر -->
+                <div id="chatContainer" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-slate-50/50"></div>
+
+                <!-- ان پٹ و وائس کمپوزر -->
+                <div class="p-4 border-t border-slate-200 bg-white">
+                    <div class="relative flex items-end gap-2.5">
+                        <!-- مائیک بٹن (ہینڈز فری کنٹرول) -->
+                        <button type="button" onclick="toggleSpeechRecognition()" id="micBtn" title="Click to speak your answer (Hands-Free mode)"
+                            class="shrink-0 w-12 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 flex items-center justify-center text-xl transition shadow-sm">
+                            🎙️
+                        </button>
+
+                        <!-- ٹیکسٹ ایریا -->
+                        <div class="relative flex-1">
+                            <textarea id="answerInput" rows="2"
+                                placeholder="Type your answer or speak naturally using the mic..."
+                                class="w-full bg-glass border border-slate-300 rounded-xl px-4 py-2.5 pr-9 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white resize-none"
+                                oninput="handleAnswerInputChange()"
+                                onkeydown="if(event.key === 'Enter' && !event.shiftKey){ event.preventDefault(); sendAnswer(); }"></textarea>
+
+                            <!-- فوری صاف کرنے کا بٹن (✕) -->
+                            <button type="button" id="clearInputBtn" onclick="clearAnswerInput()" title="Clear text and re-record"
+                                class="hidden absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-xs font-bold transition">
+                                ✕
+                            </button>
+                        </div>
+
+                        <!-- سینڈ بٹن -->
+                        <button type="button" onclick="sendAnswer()" id="sendBtn"
+                            class="shrink-0 h-12 px-5 rounded-xl bg-crest hover:bg-blue-600 text-white font-heading font-semibold text-sm transition shadow-sm flex items-center gap-1.5">
+                            <span>Send</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+
+                    <!-- ریئل ٹائم مائیک اور اسپیچ اسٹیٹس -->
+                    <div class="flex items-center justify-between mt-2 min-h-[18px]">
+                        <p id="micStatus" class="text-xs text-slateink leading-none"></p>
+                        <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">Press Enter ↵ to Send</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- انٹرویو ختم کرنے کا تصدیقی ماڈل -->
+    <div id="endConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-navy/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-center">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+                ⚠️
+            </div>
+            <h3 class="font-heading text-lg font-bold text-navy mb-2">Finish Interview Session?</h3>
+            <p class="text-xs sm:text-sm text-slateink mb-6 leading-relaxed">
+                Are you ready to conclude this interview? Alex will grade your responses against our strict 0–100 rubric, benchmark your technical and communication accuracy, and generate your scorecard.
+            </p>
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="closeEndConfirmModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slateink hover:bg-slate-50 transition">
+                    Keep Interviewing
+                </button>
+                <button type="button" onclick="confirmFinishInterview()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+                    Yes, Finish & Score
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== پیج 3: فائنل اسکور کارڈ ===================== -->
+    <section id="page-result" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-10">
+        <div id="resultLoading" class="text-center py-20">
+            <div class="w-12 h-12 border-4 border-crest border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <h2 class="font-heading text-2xl font-bold text-navy mb-2">Evaluating Your Session...</h2>
+            <p class="text-slateink text-sm">Grading domain accuracy and communication clarity across your complete transcript.</p>
+        </div>
+
+        <!-- Option B: Locked Scorecard Preview (Guest flow) -->
+        <div id="lockedScorecard" class="hidden relative">
+            <!-- Frosted Glass Blurred Fake/Ghost Preview underneath -->
+            <div class="pointer-events-none select-none filter blur-md opacity-35 space-y-6">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row items-center gap-8">
+                    <div class="w-36 h-36 rounded-full border-8 border-slate-100 bg-navy text-white flex flex-col items-center justify-center shrink-0">
+                        <span class="font-mono text-4xl font-extrabold text-spark">??</span>
+                        <span class="text-[11px] font-mono text-slate-300 uppercase tracking-wider">out of 100</span>
+                    </div>
+                    <div class="flex-1 space-y-3">
+                        <span class="inline-block font-mono px-3 py-1 rounded-full bg-blue-50 text-crest text-xs font-bold uppercase">Ready</span>
+                        <h2 class="font-heading text-2xl font-extrabold text-navy">InterviewCrest Scorecard</h2>
+                        <p class="text-slateink text-sm">Evaluation completed across domain knowledge, role-specific reasoning, and communication conciseness.</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-glass p-3 rounded-xl border border-slate-200 h-10"></div>
+                            <div class="bg-glass p-3 rounded-xl border border-slate-200 h-10"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-white border border-emerald-200 rounded-2xl p-6 h-32"></div>
+                    <div class="bg-white border border-amber-200 rounded-2xl p-6 h-32"></div>
+                </div>
+            </div>
+
+            <!-- Crisp Centered Unlock Card Floating on top -->
+            <div class="absolute inset-0 flex items-center justify-center p-4">
+                <div class="bg-white/95 backdrop-blur-md border-2 border-crest/30 rounded-3xl p-7 sm:p-10 shadow-2xl max-w-lg w-full text-center relative z-20">
+                    <div class="w-14 h-14 bg-blue-50 border border-blue-200 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
+                        🔒
+                    </div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-crest bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                        Alex Has Graded Your Transcript
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy mt-3 mb-2">
+                        Your 0–100 Scorecard Is Ready
+                    </h2>
+                    <p class="text-slateink text-xs sm:text-sm leading-relaxed mb-6">
+                        Create a free account or log in to unlock your exact domain accuracy score, communication rating, mistake audit, and save this report to your permanent history.
+                    </p>
+
+                    <div class="space-y-3">
+                        <button type="button" onclick="openAuthModal('signup', currentClaimToken)"
+                            class="w-full bg-crest hover:bg-blue-600 text-white font-heading font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 text-sm">
+                            <span>Sign Up to Unlock Report</span>
+                            <span>→</span>
+                        </button>
+                        <button type="button" onclick="handleSocialAuth('google')"
+                            class="w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition shadow-sm">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                            </svg>
+                            <span>Continue with Google</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500">
+                        Already have an account?
+                        <button type="button" onclick="openAuthModal('login', currentClaimToken)" class="text-crest font-semibold hover:underline ml-1">
+                            Log In
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultContent" class="hidden space-y-6">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row items-center gap-8">
+                <div class="w-36 h-36 rounded-full border-8 border-slate-100 bg-navy text-white flex flex-col items-center justify-center shrink-0">
+                    <span id="finalScoreText" class="font-mono text-4xl font-extrabold text-spark">0</span>
+                    <span class="text-[11px] font-mono text-slate-300 uppercase tracking-wider">out of 100</span>
+                </div>
+
+                <div class="flex-1 text-center sm:text-left">
+                    <span id="verdictBadge" class="inline-block font-mono px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-crest text-xs font-bold uppercase mb-2">
+                        Verdict
+                    </span>
+                    <h2 class="font-heading text-2xl font-extrabold text-navy mb-2">InterviewCrest Scorecard</h2>
+                    <p id="summaryText" class="text-slateink text-sm leading-relaxed mb-5"></p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-glass p-3.5 rounded-xl border border-slate-200">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="font-semibold text-navy">Domain & Role Accuracy</span>
+                                <span id="techScoreVal" class="font-mono font-bold text-crest">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div id="techScoreBar" class="bg-crest h-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-glass p-3.5 rounded-xl border border-slate-200">
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="font-semibold text-navy">Communication Clarity</span>
+                                <span id="commScoreVal" class="font-mono font-bold text-emerald-600">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div id="commScoreBar" class="bg-emerald-500 h-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white border border-emerald-200 rounded-2xl p-6 shadow-sm">
+                    <h3 class="font-heading text-emerald-700 font-bold mb-3">✅ Key Strengths</h3>
+                    <ul id="strengthsList" class="space-y-2 text-sm text-slateink list-disc list-inside"></ul>
+                </div>
+
+                <div class="bg-white border border-amber-200 rounded-2xl p-6 shadow-sm">
+                    <h3 class="font-heading text-amber-700 font-bold mb-3">🎯 Exact Mistakes & Gaps</h3>
+                    <ul id="improvementsList" class="space-y-2 text-sm text-slateink list-disc list-inside"></ul>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <h3 class="font-heading text-navy font-bold mb-4">Complete Interview Transcript</h3>
+                <div id="finalTranscript" class="space-y-3 max-h-80 overflow-y-auto pr-2 text-sm"></div>
+            </div>
+
+            <div id="resultActions" class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+                <button type="button" onclick="resetToHome()"
+                    class="bg-white hover:bg-slate-100 text-navy font-heading font-semibold px-6 py-3.5 rounded-xl border border-slate-300 transition">
+                    ← Back to Home
+                </button>
+                <a href="/dashboard" id="btnDashboardResult" class="hidden bg-slate-800 hover:bg-slate-700 text-spark font-heading font-semibold px-6 py-3.5 rounded-xl border border-slate-700 transition">
+                    View All in Dashboard
+                </a>
+                <button type="button" onclick="window.print()"
+                    class="bg-slate-900 hover:bg-slate-800 text-white font-heading font-semibold px-6 py-3.5 rounded-xl transition">
+                    🖨️ Save / Print Report
+                </button>
+                <button type="button" onclick="resetToHome(); openSetupModal();"
+                    class="bg-crest hover:bg-blue-600 text-white font-heading font-bold px-8 py-3.5 rounded-xl transition shadow-lg shadow-blue-500/25">
+                    Start Another Interview
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
+        if (window.location.protocol === 'file:') {
+            document.getElementById('fileProtocolBanner').classList.remove('hidden');
+        }
+
+        let currentSessionId = null;
+        let selectedLevel = 'Mid-Level';
+        let voiceOutputEnabled = true;
+        let lastAiQuestion = '';
+        let timerInterval = null;
+        let secondsElapsed = 0;
+        let isSending = false;
+        let activeArticleSlug = null;
+        let cachedVoices = [];
+
+        // آوازیں پہلے سے لوڈ رکھیں تاکہ پہلے ہی سوال پر بہترین آواز آئے
+        if ('speechSynthesis' in window) {
+            cachedVoices = window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                cachedVoices = window.speechSynthesis.getVoices();
+            };
+        }
+
+        // ===================== Scroll Position محفوظ رکھنا (Subpages سے واپسی پر وہیں پہنچنا) =====================
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+            const href = link.getAttribute('href');
+            if (href && href.startsWith('/') && !href.startsWith('/#') && href !== '/' && !href.startsWith('/?')) {
+                sessionStorage.setItem('ic_return_scroll', String(window.scrollY));
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            fetchProviders();
+            await fetchCurrentUser();
+            setInterviewLanguage(selectedLanguage);
+            updateSpeedBtnUI();
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('login') === '1') {
+                openAuthModal('login');
+                window.history.replaceState({}, '', '/');
+                return;
+            }
+
+            const claimFromUrl = params.get('claim');
+            if (claimFromUrl) {
+                currentClaimToken = claimFromUrl;
+                sessionStorage.setItem('ic_claim_token', claimFromUrl);
+                window.history.replaceState({}, '', '/');
+                if (currentUser) {
+                    await claimAndUnlock(claimFromUrl);
+                } else {
+                    openAuthModal('signup', claimFromUrl);
+                }
+                return;
+            }
+
+            const practiceSlug = params.get('practice_article');
+            if (practiceSlug) {
+                window.history.replaceState({}, '', '/');
+                loadArticlePractice(practiceSlug);
+                return;
+            }
+
+            if (params.get('start') === '1') {
+                openSetupModal();
+                window.history.replaceState({}, '', '/');
+                return;
+            }
+            if (params.get('restore') === '1') {
+                const savedY = parseInt(sessionStorage.getItem('ic_return_scroll') || '0', 10);
+                window.history.replaceState({}, '', '/');
+                if (savedY > 0) {
+                    setTimeout(() => {
+                        window.scrollTo({ top: savedY, behavior: 'auto' });
+                    }, 30);
+                }
+            }
+        });
+
+        // ===================== 30 انڈسٹریز کا فوری سرچ فلٹر =====================
+        function filterIndustries() {
+            const inputEl = document.getElementById('industryFilterInput');
+            if (!inputEl) return;
+            const q = inputEl.value.trim().toLowerCase();
+            document.querySelectorAll('.industry-card').forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.classList.toggle('hidden', q && !text.includes(q));
+            });
+        }
+
+        // ===================== موبائل مینو =====================
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenuDrawer').classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobileMenuDrawer').classList.add('hidden');
+        }
+
+        // ===================== Utility & Setup Modal Helpers =====================
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.innerText = str;
+            return div.innerHTML;
+        }
+
+        function quickPickRole(role) {
+            const input = document.getElementById('jobRoleInput');
+            if (input) {
+                input.value = role;
+                input.focus();
+            }
+        }
+
+        function updateFocusCharCount(el) {
+            const counter = document.getElementById('focusCharCount');
+            if (counter) {
+                counter.innerText = `${(el.value || '').length}/600`;
+            }
+        }
+
+        function setLevel(level, btn) {
+            selectedLevel = level;
+            document.querySelectorAll('.level-btn').forEach(b => {
+                b.className = "level-btn py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slateink hover:border-crest transition";
+            });
+            btn.className = "level-btn py-2.5 rounded-xl border-2 border-crest bg-blue-50 text-xs sm:text-sm font-semibold text-crest transition";
+        }
+
+
+
+// ===================== Synced AI Response Delivery (Zero Gap) =====================
+        async function deliverAiResponse(text, isOpening = false) {
+            lastAiQuestion = text;
+
+            // In Urdu mode with voice enabled, pre-fetch audio while "Alex is thinking" indicator stays active
+            if (selectedLanguage === 'ur' && voiceOutputEnabled) {
+                setAvatarState('thinking');
+                const sub = document.getElementById('liveSubtitle');
+                if (sub) sub.innerText = 'Alex is preparing response...';
+
+                let audioBlob = null;
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 6000);
+                    const res = await fetch(`${API_BASE}/api/tts`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text, language: 'ur' }),
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+                    if (res.ok) {
+                        audioBlob = await res.blob();
+                    }
+                } catch (err) {
+                    // Timeout or network error -> proceed directly to text reveal
+                }
+
+                // SIMULTANEOUS REVEAL: render text and begin audio playback together with 0 gap
+                const liveSub = document.getElementById('liveSubtitle');
+                if (liveSub) liveSub.innerText = text;
+                appendChatMessage('assistant', text);
+
+                if (audioBlob) {
+                    await playUrduAudioBlob(audioBlob, text);
+                } else {
+                    // Fallback to local synthesis or idle
+                    speakText(text);
+                }
+            } else {
+                // English mode or muted: reveal text immediately & trigger speakText
+                const liveSub = document.getElementById('liveSubtitle');
+                if (liveSub) liveSub.innerText = text;
+                appendChatMessage('assistant', text);
+                speakText(text);
+            }
+        }
+
+        async function playUrduAudioBlob(blob, text) {
+            clearTimeout(alexSafetyTimer);
+            stopCurrentTtsAudio();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            if (!voiceOutputEnabled) {
+                alexIsSpeaking = false;
+                setAvatarState('idle');
+                return;
+            }
+
+            // Pause speech recognition while Alex speaks
+            alexIsSpeaking = true;
+            if (recognition && isListening) {
+                try { recognition.abort(); } catch (e) {}
+                isListening = false;
+                updateMicUI(false);
+            }
+
+            const finishAlexSpeech = () => {
+                if (!alexIsSpeaking) return;
+                alexIsSpeaking = false;
+                clearTimeout(alexSafetyTimer);
+                stopCurrentTtsAudio();
+
+                if (micModeActive && currentSessionId) {
+                    startMicListening();
+                } else {
+                    setAvatarState('idle');
+                }
+            };
+
+            try {
+                currentTtsUrl = URL.createObjectURL(blob);
+                currentTtsAudio = new Audio(currentTtsUrl);
+                currentTtsAudio.preservesPitch = true;
+                currentTtsAudio.mozPreservesPitch = true;
+                currentTtsAudio.webkitPreservesPitch = true;
+                currentTtsAudio.playbackRate = voiceSpeed;
+
+                currentTtsAudio.onplay = () => {
+                    setAvatarState('speaking');
+                };
+                currentTtsAudio.onended = finishAlexSpeech;
+                currentTtsAudio.onerror = finishAlexSpeech;
+
+                const approxWordCount = (text || '').split(/\s+/).length;
+                const safetyDurationMs = Math.max(3500, (approxWordCount * 650) / voiceSpeed + 1500);
+                alexSafetyTimer = setTimeout(finishAlexSpeech, safetyDurationMs);
+
+                await currentTtsAudio.play();
+            } catch (e) {
+                finishAlexSpeech();
+            }
+        }
+
+        // ===================== Interview Language Support (English & Urdu) =====================
+        let selectedLanguage = 'en'; // Fresh load always defaults to English ('en')
+
+        function setInterviewLanguage(lang) {
+            selectedLanguage = lang === 'ur' ? 'ur' : 'en';
+            localStorage.setItem('ic_interview_language', selectedLanguage);
+
+            const btnEn = document.getElementById('langBtnEn');
+            const btnUr = document.getElementById('langBtnUr');
+            if (selectedLanguage === 'ur') {
+                if (btnEn) {
+                    btnEn.className = "lang-choice-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-white font-medium text-slateink hover:border-crest transition flex items-center justify-center gap-1.5";
+                }
+                if (btnUr) {
+                    btnUr.className = "lang-choice-btn py-2.5 px-3 rounded-xl border-2 border-crest bg-blue-50 font-bold text-crest transition flex items-center justify-center gap-1.5 font-urdu text-sm";
+                }
+            } else {
+                if (btnEn) {
+                    btnEn.className = "lang-choice-btn py-2.5 px-3 rounded-xl border-2 border-crest bg-blue-50 font-bold text-crest transition flex items-center justify-center gap-1.5";
+                }
+                if (btnUr) {
+                    btnUr.className = "lang-choice-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-white font-medium text-slateink hover:border-crest transition flex items-center justify-center gap-1.5 font-urdu text-sm";
+                }
+            }
+        }
+
+        // ===================== Article Practice Flow =====================
+        async function loadArticlePractice(slug) {
+            if (!slug) return;
+            try {
+                const res = await fetch(`${API_BASE}/api/articles/${encodeURIComponent(slug)}`);
+                if (!res.ok) return;
+                const article = await res.json();
+                activeArticleSlug = slug;
+
+                const banner = document.getElementById('articlePracticeBanner');
+                const titleEl = document.getElementById('articlePracticeTitle');
+                if (banner && titleEl) {
+                    titleEl.innerText = article.title;
+                    banner.classList.remove('hidden');
+                }
+
+                // If article specifies a relevant default role or category, prefill if empty
+                const roleInput = document.getElementById('jobRoleInput');
+                if (roleInput && !roleInput.value.trim() && article.category) {
+                    roleInput.value = article.category;
+                }
+
+                openSetupModal();
+            } catch (err) {
+                console.error("Failed to load article practice:", err);
+            }
+        }
+
+        function clearArticlePractice() {
+            activeArticleSlug = null;
+            const banner = document.getElementById('articlePracticeBanner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        // ===================== Advanced Voice & Hands-Free Engine =====================
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        let isListening = false;
+        let micModeActive = false; // Persistent Hands-Free state
+        let micSessionEpoch = 0; // Incremented on sendAnswer() to discard late async onresult events
+        let committedTranscript = '';
+        let interimTranscript = '';
+        let alexIsSpeaking = false;
+        let alexSafetyTimer = null;
+let voiceSpeed = parseFloat(localStorage.getItem('ic_voice_speed_v2') || '1.0');
+        if (isNaN(voiceSpeed) || ![1.0, 1.25, 1.5].includes(voiceSpeed)) {
+            voiceSpeed = 1.0;
+        }
+
+        function cycleVoiceSpeed() {
+            if (voiceSpeed === 1.0) voiceSpeed = 1.25;
+            else if (voiceSpeed === 1.25) voiceSpeed = 1.5;
+            else voiceSpeed = 1.0;
+
+            localStorage.setItem('ic_voice_speed_v2', String(voiceSpeed));
+            updateSpeedBtnUI();
+
+            // Real-time update if Urdu HTML5 audio is currently playing!
+            if (currentTtsAudio) {
+                try {
+                    currentTtsAudio.playbackRate = voiceSpeed;
+                } catch (e) {}
+            }
+        }
+
+        function updateSpeedBtnUI() {
+            const btn = document.getElementById('voiceSpeedBtn');
+            if (btn) {
+                btn.innerText = `${voiceSpeed.toFixed(2).replace(/\.00$/, '.0').replace(/0$/, '')}x`;
+            }
+        }
+        let currentTtsAudio = null;
+        let currentTtsUrl = null;
+
+        function stopCurrentTtsAudio() {
+            if (currentTtsAudio) {
+                try {
+                    currentTtsAudio.pause();
+                    currentTtsAudio.currentTime = 0;
+                } catch (e) {}
+                currentTtsAudio = null;
+            }
+            if (currentTtsUrl) {
+                try {
+                    URL.revokeObjectURL(currentTtsUrl);
+                } catch (e) {}
+                currentTtsUrl = null;
+            }
+        }
+
+        function initSpeechRecognition() {
+            if (!SpeechRecognition) return;
+            recognition = new SpeechRecognition();
+
+            // Accent priority: saved in localStorage -> default 'en-IN' (highest accuracy for South Asian & international)
+            const savedAccent = localStorage.getItem('ic_preferred_accent') || 'en-IN';
+            const accentEl = document.getElementById('voiceAccentSelect');
+            if (accentEl) accentEl.value = savedAccent;
+            recognition.lang = savedAccent;
+
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            recognition.onresult = (event) => {
+                // If turn has advanced (sendAnswer clicked), discard obsolete transcript chunks
+                const currentEpoch = micSessionEpoch;
+                if (currentEpoch !== micSessionEpoch) return;
+
+                let interim = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const piece = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        committedTranscript += (committedTranscript ? ' ' : '') + piece.trim();
+                    } else {
+                        interim += piece;
+                    }
+                }
+                interimTranscript = interim;
+
+                const fullText = (committedTranscript + (interim ? ' ' + interim.trim() : '')).trim();
+                const input = document.getElementById('answerInput');
+                if (input) {
+                    input.value = fullText;
+                    toggleClearButton(fullText.length > 0);
+                }
+            };
+
+            recognition.onerror = (event) => {
+                if (event.error === 'language-not-supported' && recognition.lang === 'en-PK') {
+                    recognition.lang = 'en-IN';
+                    const accentEl = document.getElementById('voiceAccentSelect');
+                    if (accentEl) accentEl.value = 'en-IN';
+                    localStorage.setItem('ic_preferred_accent', 'en-IN');
+                    document.getElementById('micStatus').innerText = 'Using South Asian English (en-IN).';
+                } else if (event.error === 'no-speech') {
+                    // Normal in hands-free during candidate pauses
+                } else {
+                    document.getElementById('micStatus').innerText = 'Mic notice: ' + event.error;
+                }
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                // Auto-resume recognition if Hands-Free is active and Alex is NOT talking
+                if (micModeActive && !alexIsSpeaking && currentSessionId) {
+                    try {
+                        recognition.start();
+                        isListening = true;
+                        updateMicUI(true);
+                    } catch (e) {
+                        updateMicUI(false);
+                    }
+                } else {
+                    updateMicUI(false);
+                }
+            };
+        }
+        initSpeechRecognition();
+
+        function updateRecognitionLanguage() {
+            const accentEl = document.getElementById('voiceAccentSelect');
+            const chosen = accentEl ? accentEl.value : 'en-IN';
+            localStorage.setItem('ic_preferred_accent', chosen);
+
+            if (recognition) {
+                recognition.lang = chosen;
+            }
+            const micStatus = document.getElementById('micStatus');
+            if (micStatus) {
+                micStatus.innerText = 'Voice accent set to ' + chosen;
+            }
+            if (isListening && recognition) {
+                recognition.stop();
+            }
+        }
+
+        function toggleSpeechRecognition() {
+            if (!SpeechRecognition) {
+                document.getElementById('micStatus').innerText = 'Voice recognition is supported in Chrome, Edge, and modern browsers.';
+                return;
+            }
+
+            micModeActive = !micModeActive;
+
+            if (micModeActive) {
+                const answerInput = document.getElementById('answerInput');
+                committedTranscript = answerInput ? answerInput.value.trim() : '';
+                interimTranscript = '';
+                updateHandsFreeIndicator(true);
+
+                if (!alexIsSpeaking) {
+                    startMicListening();
+                } else {
+                    document.getElementById('micStatus').innerText = '🎙️ Hands-Free ON: Alex is speaking. Listening will begin once Alex finishes.';
+                    updateMicUI(false);
+                }
+            } else {
+                updateHandsFreeIndicator(false);
+                stopMicListening();
+                document.getElementById('micStatus').innerText = 'Hands-Free paused. You can type or click the mic to speak.';
+            }
+        }
+
+        function startMicListening() {
+            if (!recognition || isListening) return;
+            try {
+                const accentEl = document.getElementById('voiceAccentSelect');
+                if (accentEl) recognition.lang = accentEl.value;
+                recognition.start();
+                isListening = true;
+                updateMicUI(true);
+                setAvatarState('listening');
+                document.getElementById('micStatus').innerText = '🟢 Listening... Speak naturally. Edit text anytime, then press Send.';
+            } catch (err) {
+                isListening = false;
+                updateMicUI(false);
+            }
+        }
+
+        function stopMicListening() {
+            if (recognition && isListening) {
+                try { recognition.stop(); } catch (e) {}
+            }
+            isListening = false;
+            updateMicUI(false);
+            if (!alexIsSpeaking) {
+                setAvatarState('idle');
+            }
+        }
+
+        function updateMicUI(listening) {
+            const micBtn = document.getElementById('micBtn');
+            if (!micBtn) return;
+            if (listening) {
+                micBtn.className = "shrink-0 w-12 h-12 rounded-xl bg-red-600 text-white border-2 border-red-500 flex items-center justify-center text-xl transition shadow-lg mic-active";
+                micBtn.title = "Hands-Free Listening active. Click to mute/pause.";
+            } else if (micModeActive) {
+                micBtn.className = "shrink-0 w-12 h-12 rounded-xl bg-amber-500 text-white border-2 border-amber-400 flex items-center justify-center text-xl transition shadow-sm";
+                micBtn.title = "Hands-Free standby (Alex is speaking). Click to turn off.";
+            } else {
+                micBtn.className = "shrink-0 w-12 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-navy flex items-center justify-center text-xl transition shadow-sm";
+                micBtn.title = "Click to turn ON Hands-Free voice recognition.";
+            }
+        }
+
+        function updateHandsFreeIndicator(active) {
+            const ind = document.getElementById('handsFreeIndicator');
+            const dot = document.getElementById('handsFreeDot');
+            const text = document.getElementById('handsFreeText');
+            if (!ind || !dot || !text) return;
+            if (active) {
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                text.innerText = "🎙️ Hands-Free: ON";
+                ind.className = "hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-700/60 transition";
+            } else {
+                dot.className = "w-2 h-2 rounded-full bg-slate-500";
+                text.innerText = "🎙️ Hands-Free: Standby";
+                ind.className = "hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-slate-800/90 text-slate-400 border border-slate-700 transition";
+            }
+        }
+
+        function setAvatarState(state) {
+            const frame = document.getElementById('aiAvatarFrame');
+            const pill = document.getElementById('aiStatusPill');
+            const dot = document.getElementById('aiStatusDot');
+            const badge = document.getElementById('aiStatusBadge');
+            const mouth = document.getElementById('alexMouth');
+            const wave = document.getElementById('voiceWave');
+            if (!frame || !pill || !dot || !badge) return;
+
+            frame.classList.remove('avatar-idle', 'avatar-speaking', 'avatar-listening', 'avatar-thinking');
+            if (mouth) mouth.classList.remove('avatar-mouth-moving');
+            if (wave) wave.classList.remove('speaking');
+
+            if (state === 'speaking') {
+                frame.classList.add('avatar-speaking');
+                if (mouth) mouth.classList.add('avatar-mouth-moving');
+                if (wave) wave.classList.add('speaking');
+                pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono border border-sky-500/50 bg-sky-950/60 text-spark font-semibold";
+                dot.className = "w-2 h-2 rounded-full bg-spark animate-ping";
+                badge.innerText = "Alex is speaking...";
+            } else if (state === 'listening') {
+                frame.classList.add('avatar-listening');
+                pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono border border-emerald-500/50 bg-emerald-950/60 text-emerald-300 font-semibold";
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                badge.innerText = "Listening to you...";
+            } else if (state === 'thinking') {
+                frame.classList.add('avatar-thinking');
+                pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono border border-amber-500/50 bg-amber-950/60 text-amber-300 font-semibold";
+                dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+                badge.innerText = "Alex is evaluating...";
+            } else {
+                frame.classList.add('avatar-idle');
+                pill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono border border-slate-700 bg-slate-800/80 text-emerald-400";
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+                badge.innerText = "Ready";
+            }
+        }
+
+        function clearAnswerInput() {
+            const input = document.getElementById('answerInput');
+            if (input) input.value = '';
+            micSessionEpoch++;
+            committedTranscript = '';
+            interimTranscript = '';
+            toggleClearButton(false);
+            const micStatus = document.getElementById('micStatus');
+            if (micStatus) micStatus.innerText = 'Transcript cleared. Speak or type your answer.';
+        }
+
+        function handleAnswerInputChange() {
+            const input = document.getElementById('answerInput');
+            const val = input ? input.value : '';
+            toggleClearButton(val.trim().length > 0);
+            committedTranscript = val;
+            interimTranscript = '';
+        }
+
+        function toggleClearButton(show) {
+            const btn = document.getElementById('clearInputBtn');
+            if (btn) btn.classList.toggle('hidden', !show);
+        }
+
+        function openEndConfirmModal() {
+            if (!currentSessionId) return;
+            document.getElementById('endConfirmModal').classList.remove('hidden');
+        }
+
+        function closeEndConfirmModal() {
+            document.getElementById('endConfirmModal').classList.add('hidden');
+        }
+
+        function confirmFinishInterview() {
+            closeEndConfirmModal();
+            finishInterview();
+        }
+
+        // ===================== Alex Speech Synthesis =====================
+        async function speakText(text) {
+            lastAiQuestion = text;
+            clearTimeout(alexSafetyTimer);
+            stopCurrentTtsAudio();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            if (!voiceOutputEnabled) {
+                alexIsSpeaking = false;
+                if (micModeActive) {
+                    startMicListening();
+                } else {
+                    setAvatarState('idle');
+                }
+                return;
+            }
+
+            // Alex starts speaking -> pause recognition so candidate mic doesn't pick up Alex!
+            alexIsSpeaking = true;
+            if (recognition && isListening) {
+                try { recognition.abort(); } catch (e) {}
+                isListening = false;
+                updateMicUI(false);
+            }
+
+            const finishAlexSpeech = () => {
+                if (!alexIsSpeaking) return;
+                alexIsSpeaking = false;
+                clearTimeout(alexSafetyTimer);
+                stopCurrentTtsAudio();
+
+                // Alex finished speaking -> if hands-free is ON, auto-resume mic!
+                if (micModeActive && currentSessionId) {
+                    startMicListening();
+                } else {
+                    setAvatarState('idle');
+                }
+            };
+
+            // === 1. Urdu Voice Mode (Natural Pakistani Urdu Audio via Backend edge-tts / gTTS) ===
+            if (selectedLanguage === 'ur') {
+                setAvatarState('speaking');
+                try {
+                    const res = await fetch(`${API_BASE}/api/tts`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text, language: 'ur' })
+                    });
+                    if (!res.ok) throw new Error('TTS service failed');
+                    const blob = await res.blob();
+                    if (!alexIsSpeaking) return; // Muted or skipped while fetching
+
+                    currentTtsUrl = URL.createObjectURL(blob);
+                    currentTtsAudio = new Audio(currentTtsUrl);
+
+                    // Preserve natural human pitch while speeding up audio
+                    currentTtsAudio.preservesPitch = true;
+                    currentTtsAudio.mozPreservesPitch = true;
+                    currentTtsAudio.webkitPreservesPitch = true;
+                    currentTtsAudio.playbackRate = voiceSpeed;
+
+                    currentTtsAudio.onplay = () => {
+                        setAvatarState('speaking');
+                    };
+                    currentTtsAudio.onended = finishAlexSpeech;
+                    currentTtsAudio.onerror = finishAlexSpeech;
+
+                    // Safety fallback timer for audio adjusted for playbackRate
+                    const approxWordCount = (text || '').split(/\s+/).length;
+                    const safetyDurationMs = Math.max(3500, (approxWordCount * 650) / voiceSpeed + 1500);
+                    alexSafetyTimer = setTimeout(finishAlexSpeech, safetyDurationMs);
+
+                    await currentTtsAudio.play();
+                    return;
+                } catch (err) {
+                    console.warn('Backend Urdu TTS failed, falling back to browser synthesis:', err);
+                }
+            }
+
+            // === 2. English Voice Mode (or Urdu fallback to local synthesis) ===
+            if (!('speechSynthesis' in window)) {
+                finishAlexSpeech();
+                return;
+            }
+
+            setAvatarState('speaking');
+            const utterance = new SpeechSynthesisUtterance(text);
+            const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+
+            if (selectedLanguage === 'ur') {
+                utterance.lang = 'ur-PK';
+                utterance.rate = 0.92;
+                utterance.pitch = 1.0;
+                const urduVoice = voices.find(v => /^ur|^hi/i.test(v.lang) || /Urdu|Hindi/i.test(v.name));
+                if (urduVoice) utterance.voice = urduVoice;
+            } else {
+                utterance.lang = 'en-US';
+                utterance.rate = Math.min(1.5, Math.max(0.9, voiceSpeed * 0.95));
+                utterance.pitch = 0.95;
+                const preferred = voices.find(v => /Google US English|Microsoft David|Daniel|Alex/i.test(v.name));
+                if (preferred) utterance.voice = preferred;
+            }
+
+            utterance.onend = finishAlexSpeech;
+            utterance.onerror = finishAlexSpeech;
+
+            const approxWordCount = (text || '').split(/\s+/).length;
+            const safetyDurationMs = Math.max(3500, approxWordCount * 450 + 1500);
+            alexSafetyTimer = setTimeout(finishAlexSpeech, safetyDurationMs);
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function replayCurrentQuestion() {
+            if (lastAiQuestion) speakText(lastAiQuestion);
+        }
+
+        function toggleVoiceOutput() {
+            voiceOutputEnabled = !voiceOutputEnabled;
+            const btn = document.getElementById('voiceToggleBtn');
+            if (voiceOutputEnabled) {
+                if (btn) {
+                    btn.innerText = '🔊 Voice On';
+                    btn.classList.replace('text-slate-400', 'text-spark');
+                }
+                if (lastAiQuestion) speakText(lastAiQuestion);
+            } else {
+                stopCurrentTtsAudio();
+                window.speechSynthesis.cancel();
+                clearTimeout(alexSafetyTimer);
+                alexIsSpeaking = false;
+                setAvatarState('idle');
+                if (btn) {
+                    btn.innerText = '🔇 Muted';
+                    btn.classList.replace('text-spark', 'text-slate-400');
+                }
+                if (micModeActive) {
+                    startMicListening();
+                }
+            }
+        }
+
+        function appendChatMessage(role, text) {
+            const container = document.getElementById('chatContainer');
+            if (!container) return;
+            const wrapper = document.createElement('div');
+            wrapper.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+
+            const bubble = document.createElement('div');
+            if (role === 'user') {
+                bubble.className = 'max-w-[85%] sm:max-w-[80%] bg-white border border-slate-200 text-navy p-3.5 sm:p-4 rounded-2xl rounded-br-sm shadow-sm';
+            } else {
+                bubble.className = 'max-w-[90%] sm:max-w-[85%] bg-slate-900 border border-slate-800 text-slate-100 p-3.5 sm:p-4 rounded-2xl rounded-bl-sm shadow-md';
+            }
+
+            const header = document.createElement('div');
+            header.className = 'flex items-center justify-between gap-2 mb-1.5 pb-1 border-b ' +
+                (role === 'user' ? 'border-slate-100' : 'border-slate-800');
+
+            const label = document.createElement('span');
+            label.className = role === 'user'
+                ? 'text-[11px] font-mono text-crest font-bold uppercase tracking-wider'
+                : 'text-[11px] font-mono text-spark font-bold uppercase tracking-wider';
+            label.innerText = role === 'user' ? 'You • Candidate' : 'Alex • Lead Interviewer';
+
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'text-[10px] font-mono text-slate-400';
+            const now = new Date();
+            timeSpan.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            header.appendChild(label);
+            header.appendChild(timeSpan);
+
+            const body = document.createElement('p');
+            body.className = role === 'user' ? 'text-xs sm:text-sm text-slateink leading-relaxed' : 'text-xs sm:text-sm text-slate-100 leading-relaxed';
+            body.innerText = text;
+
+            bubble.appendChild(header);
+            bubble.appendChild(body);
+            wrapper.appendChild(bubble);
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (currentSessionId) {
+                navigator.sendBeacon(`${API_BASE}/reset-session/${currentSessionId}`);
+            }
+            window.speechSynthesis.cancel();
+        });
+
+        // ===================== ہر پیج سے کام کرنے والی نیویگیشن =====================
+        function navigateHome(e) {
+            e.preventDefault();
+            closeMobileMenu();
+            sessionStorage.removeItem('ic_return_scroll');
+            if (currentSessionId) {
+                fetch(`${API_BASE}/reset-session/${currentSessionId}`, { method: 'POST' }).catch(() => {});
+                currentSessionId = null;
+            }
+            window.speechSynthesis.cancel();
+            clearInterval(timerInterval);
+            showPage('page-home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateToSection(e, selector) {
+            e.preventDefault();
+            closeMobileMenu();
+            if (document.getElementById('page-home').classList.contains('hidden')) {
+                showPage('page-home');
+            }
+            setTimeout(() => {
+                const target = document.querySelector(selector);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 40);
+        }
+
+        // ===================== سیٹ اپ ماڈل =====================
+        function openSetupModal(prefillRole = '') {
+            closeMobileMenu();
+            const modal = document.getElementById('setupModal');
+            const input = document.getElementById('jobRoleInput');
+            document.getElementById('setupError').classList.add('hidden');
+            if (prefillRole) input.value = prefillRole;
+            modal.classList.remove('hidden');
+            setTimeout(() => input.focus(), 60);
+        }
+
+        function closeSetupModal() {
+            document.getElementById('setupModal').classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSetupModal();
+                closeAuthModal();
+                closeWaitlistModal();
+                closeEndConfirmModal();
+            }
+        });
+
+        function showPage(pageId) {
+            ['page-home', 'page-interview', 'page-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+
+            const homeNav = document.getElementById('navHomeLinks');
+            const mobileControls = document.getElementById('mobileHomeControls');
+            const intControls = document.getElementById('navInterviewControls');
+
+            if (pageId === 'page-interview') {
+                homeNav.classList.add('hidden');
+                homeNav.classList.remove('md:flex');
+                mobileControls.classList.add('hidden');
+                intControls.classList.remove('hidden');
+                intControls.classList.add('flex');
+            } else {
+                homeNav.classList.add('md:flex');
+                mobileControls.classList.remove('hidden');
+                intControls.classList.add('hidden');
+                intControls.classList.remove('flex');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            secondsElapsed = 0;
+            document.getElementById('interviewTimer').innerText = '00:00';
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+                const secs = String(secondsElapsed % 60).padStart(2, '0');
+                document.getElementById('interviewTimer').innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        // ===================== User Auth & Session State =====================
+        let currentUser = null;
+        let currentClaimToken = sessionStorage.getItem('ic_claim_token') || null;
+        let activeAuthTab = 'signup';
+        let otpEmail = '';
+        let otpPurpose = 'verify_email';
+        let resendCountdownTimer = null;
+        let authProviders = { google_enabled: false, facebook_enabled: false, smtp_enabled: false };
+
+        async function fetchProviders() {
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/providers`);
+                if (res.ok) {
+                    authProviders = await res.json();
+                }
+            } catch (e) {}
+        }
+
+        async function fetchCurrentUser() {
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/me`);
+                const data = await res.json();
+                if (data.authenticated && data.user) {
+                    currentUser = data.user;
+                    updateNavForUser(currentUser);
+                    if (currentClaimToken) {
+                        await claimAndUnlock(currentClaimToken);
+                    }
+                } else {
+                    currentUser = null;
+                    updateNavForGuest();
+                }
+            } catch (e) {
+                currentUser = null;
+                updateNavForGuest();
+            }
+        }
+
+        function updateNavForUser(user) {
+            const fullName = user.name || 'User';
+            const firstName = fullName.split(' ')[0];
+            const initial = fullName.charAt(0).toUpperCase() || 'U';
+            document.getElementById('navAuthButtons').classList.add('hidden');
+            const navPill = document.getElementById('navUserPill');
+            navPill.classList.remove('hidden');
+            navPill.classList.add('flex');
+            document.getElementById('navUserName').innerText = firstName;
+            const initEl = document.getElementById('navUserInitial');
+            if (initEl) initEl.innerText = initial;
+            const proLbl = document.getElementById('navProLabel');
+            if (proLbl) {
+                if (user.plan === 'pro') proLbl.classList.remove('hidden');
+                else proLbl.classList.add('hidden');
+            }
+
+            document.getElementById('mobileAuthGuest').classList.add('hidden');
+            const mobileUser = document.getElementById('mobileAuthUser');
+            mobileUser.classList.remove('hidden');
+            mobileUser.classList.add('flex');
+            document.getElementById('mobileUserName').innerText = firstName;
+
+            document.getElementById('mobileDrawerAuthGuest').classList.add('hidden');
+            document.getElementById('mobileDrawerAuthUser').classList.remove('hidden');
+            document.getElementById('drawerUserName').innerText = user.name || 'User';
+
+            // Hero CTA update for logged in user
+            const primary = document.getElementById('heroPrimaryBtn');
+            const secondary = document.getElementById('heroSecondaryBtn');
+            if (primary) {
+                primary.innerHTML = '<span>Start Practice Session</span><span>→</span>';
+                primary.onclick = () => openSetupModal();
+            }
+            if (secondary) {
+                secondary.innerHTML = '<span>Open My Dashboard</span>';
+                secondary.onclick = () => { window.location.href = '/dashboard'; };
+            }
+        }
+
+        function updateNavForGuest() {
+            document.getElementById('navAuthButtons').classList.remove('hidden');
+            document.getElementById('navUserPill').classList.add('hidden');
+            document.getElementById('navUserPill').classList.remove('flex');
+
+            document.getElementById('mobileAuthGuest').classList.remove('hidden');
+            document.getElementById('mobileAuthUser').classList.add('hidden');
+            document.getElementById('mobileAuthUser').classList.remove('flex');
+
+            document.getElementById('mobileDrawerAuthGuest').classList.remove('hidden');
+            document.getElementById('mobileDrawerAuthUser').classList.add('hidden');
+
+            const primary = document.getElementById('heroPrimaryBtn');
+            const secondary = document.getElementById('heroSecondaryBtn');
+            if (primary) {
+                primary.innerHTML = '<span>Create Free Account</span><span>→</span>';
+                primary.onclick = () => openAuthModal('signup');
+            }
+            if (secondary) {
+                secondary.innerHTML = '<span>Try a Free Guest Interview</span>';
+                secondary.onclick = () => openSetupModal();
+            }
+        }
+
+        async function handleLogout() {
+            try {
+                await fetch(`${API_BASE}/api/auth/logout`, { method: 'POST' });
+            } catch (e) {}
+            currentUser = null;
+            updateNavForGuest();
+            resetToHome();
+        }
+
+        // ===================== Auth Modal Controls =====================
+        function openAuthModal(tab = 'signup', claimToken = null) {
+            closeMobileMenu();
+            if (claimToken) {
+                currentClaimToken = claimToken;
+                sessionStorage.setItem('ic_claim_token', claimToken);
+            }
+            const modal = document.getElementById('authModal');
+            document.getElementById('authMainView').classList.remove('hidden');
+            document.getElementById('authOtpView').classList.add('hidden');
+            document.getElementById('authAlert').classList.add('hidden');
+            document.getElementById('socialNotice').classList.add('hidden');
+
+            switchAuthTab(tab);
+            modal.classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+            clearInterval(resendCountdownTimer);
+        }
+
+        // ===================== Pro Waitlist Controls =====================
+        function openWaitlistModal() {
+            closeMobileMenu();
+            const modal = document.getElementById('waitlistModal');
+            document.getElementById('waitlistForm').classList.remove('hidden');
+            document.getElementById('waitlistFeedback').classList.add('hidden');
+            document.getElementById('waitlistAlert').classList.add('hidden');
+
+            const emailInput = document.getElementById('waitlistEmailInput');
+            if (currentUser && currentUser.email) {
+                emailInput.value = currentUser.email;
+            } else {
+                emailInput.value = '';
+            }
+            document.getElementById('waitlistFieldInput').value = '';
+            modal.classList.remove('hidden');
+        }
+
+        function closeWaitlistModal() {
+            document.getElementById('waitlistModal').classList.add('hidden');
+        }
+
+        async function submitWaitlist() {
+            const email = document.getElementById('waitlistEmailInput').value.trim();
+            const field = document.getElementById('waitlistFieldInput').value.trim();
+            const btn = document.getElementById('waitlistSubmitBtn');
+            const alertEl = document.getElementById('waitlistAlert');
+            const form = document.getElementById('waitlistForm');
+            const feedback = document.getElementById('waitlistFeedback');
+
+            if (!email) return;
+            btn.disabled = true;
+            btn.innerText = "Reserving your spot...";
+            alertEl.classList.add('hidden');
+
+            try {
+                const res = await fetch(`${API_BASE}/api/pro-waitlist`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, target_field: field })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    form.classList.add('hidden');
+                    feedback.classList.remove('hidden');
+                    document.getElementById('waitlistFeedbackTitle').innerText = data.status === 'already_joined' ? "Already on the list!" : "You're on the list!";
+                    document.getElementById('waitlistFeedbackMsg').innerText = data.message;
+                } else {
+                    alertEl.innerText = data.detail || "Could not join waitlist. Please check your email.";
+                    alertEl.className = "text-xs text-center mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700";
+                    alertEl.classList.remove('hidden');
+                }
+            } catch (e) {
+                alertEl.innerText = "Connection error. Please try again.";
+                alertEl.className = "text-xs text-center mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700";
+                alertEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>Reserve My Early Access</span><span>→</span>`;
+            }
+        }
+
+        function switchAuthTab(tab) {
+            activeAuthTab = tab;
+            const isSignup = tab === 'signup';
+            document.getElementById('formSignup').classList.toggle('hidden', !isSignup);
+            document.getElementById('formLogin').classList.toggle('hidden', isSignup);
+
+            const tabSignup = document.getElementById('tabBtnSignup');
+            const tabLogin = document.getElementById('tabBtnLogin');
+            if (isSignup) {
+                tabSignup.className = "py-2 rounded-lg bg-white text-navy shadow-sm transition";
+                tabLogin.className = "py-2 rounded-lg text-slate-500 hover:text-navy transition";
+                document.getElementById('authModalTitle').innerText = "Create Free Account";
+                document.getElementById('authModalSubtitle').innerText = currentClaimToken
+                    ? "Sign up to unlock your full 0–100 scorecard and mistake audit."
+                    : "Get 3 daily practice sessions, adaptive follow-ups, and full 0–100 scorecards.";
+            } else {
+                tabLogin.className = "py-2 rounded-lg bg-white text-navy shadow-sm transition";
+                tabSignup.className = "py-2 rounded-lg text-slate-500 hover:text-navy transition";
+                document.getElementById('authModalTitle').innerText = "Welcome Back";
+                document.getElementById('authModalSubtitle').innerText = currentClaimToken
+                    ? "Log in to unlock and save your completed scorecard."
+                    : "Log in to your InterviewCrest account.";
+            }
+            document.getElementById('authAlert').classList.add('hidden');
+        }
+
+        function togglePasswordlessLogin(isOtp) {
+            document.getElementById('loginPasswordFields').classList.toggle('hidden', isOtp);
+            document.getElementById('loginOtpFields').classList.toggle('hidden', !isOtp);
+            document.getElementById('authAlert').classList.add('hidden');
+        }
+
+        function showAuthAlert(msg, isError = true) {
+            const el = document.getElementById('authAlert');
+            el.innerText = msg;
+            el.className = isError
+                ? "text-xs text-center mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700"
+                : "text-xs text-center mt-3 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700";
+            el.classList.remove('hidden');
+        }
+
+        function showOtpAlert(msg, isError = true) {
+            const el = document.getElementById('otpAlert');
+            el.innerText = msg;
+            el.className = isError
+                ? "text-xs text-center mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700"
+                : "text-xs text-center mt-3 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700";
+            el.classList.remove('hidden');
+        }
+
+        async function handleSocialAuth(provider) {
+            await fetchProviders();
+            const claim = currentClaimToken || '';
+            const notice = document.getElementById('socialNotice');
+
+            if (provider === 'google') {
+                if (!authProviders.google_enabled) {
+                    notice.innerText = "Google OAuth is not configured in .env yet. Please use the quick Email Sign Up below!";
+                    notice.classList.remove('hidden');
+                    return;
+                }
+                const url = `${API_BASE}/auth/google/login${claim ? '?claim_token=' + encodeURIComponent(claim) : ''}`;
+                window.location.href = url;
+            } else if (provider === 'facebook') {
+                if (!authProviders.facebook_enabled) {
+                    notice.innerText = "Facebook OAuth is not configured in .env yet. Please use the quick Email Sign Up below!";
+                    notice.classList.remove('hidden');
+                    return;
+                }
+                const url = `${API_BASE}/auth/facebook/login${claim ? '?claim_token=' + encodeURIComponent(claim) : ''}`;
+                window.location.href = url;
+            }
+        }
+
+        async function submitRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const btn = document.getElementById('regSubmitBtn');
+
+            if (!name || !email || !password) {
+                showAuthAlert("Please fill in all required fields.");
+                return;
+            }
+            if (password.length < 6) {
+                showAuthAlert("Password must be at least 6 characters.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Sending code...";
+
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone_number: phone || null, password })
+                });
+                const data = await res.json();
+                if (!res.ok || data.detail) {
+                    showAuthAlert(data.detail || "Registration failed. Please check your details.");
+                    return;
+                }
+
+                otpEmail = email;
+                otpPurpose = "verify_email";
+                transitionToOtpView(email, data.delivery_mode);
+            } catch (err) {
+                showAuthAlert("Could not connect to backend server.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Create Free Account & Verify</span><span>→</span>';
+            }
+        }
+
+        async function submitLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('loginSubmitBtn');
+
+            if (!email || !password) {
+                showAuthAlert("Please enter both email and password.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Logging in...";
+
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, claim_token: currentClaimToken })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    if (res.status === 403) {
+                        otpEmail = email;
+                        otpPurpose = "verify_email";
+                        transitionToOtpView(email, 'email');
+                        showOtpAlert("Your email is not verified yet. We sent a new 6-digit code.", false);
+                        return;
+                    }
+                    showAuthAlert(data.detail || "Invalid email or password.");
+                    return;
+                }
+
+                closeAuthModal();
+                await fetchCurrentUser();
+
+                if (data.claimed_report) {
+                    sessionStorage.removeItem('ic_claim_token');
+                    currentClaimToken = null;
+                    renderFullReport(data.claimed_report);
+                    showPage('page-result');
+                }
+            } catch (err) {
+                showAuthAlert("Could not connect to backend server.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Log In";
+            }
+        }
+
+        async function submitLoginOtpRequest() {
+            const email = document.getElementById('loginOtpEmail').value.trim();
+            const btn = document.getElementById('loginOtpRequestBtn');
+            if (!email) {
+                showAuthAlert("Please enter your email address.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Sending code...";
+
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/login-otp/request`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showAuthAlert(data.detail || "Failed to send code.");
+                    return;
+                }
+
+                otpEmail = email;
+                otpPurpose = "login_otp";
+                transitionToOtpView(email, data.delivery_mode);
+            } catch (err) {
+                showAuthAlert("Could not connect to server.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Send Login Code";
+            }
+        }
+
+        function transitionToOtpView(email, deliveryMode) {
+            document.getElementById('authMainView').classList.add('hidden');
+            document.getElementById('authOtpView').classList.remove('hidden');
+            document.getElementById('otpEmailTarget').innerText = email;
+            document.getElementById('otpCodeInput').value = '';
+            document.getElementById('otpAlert').classList.add('hidden');
+            startResendCountdown(60);
+            setTimeout(() => document.getElementById('otpCodeInput').focus(), 80);
+
+            if (deliveryMode === 'console_dev') {
+                showOtpAlert("DEV MODE: SMTP not configured. OTP printed in server terminal!", false);
+            }
+        }
+
+        function backToAuthForm() {
+            document.getElementById('authOtpView').classList.add('hidden');
+            document.getElementById('authMainView').classList.remove('hidden');
+            clearInterval(resendCountdownTimer);
+        }
+
+        function startResendCountdown(sec = 60) {
+            clearInterval(resendCountdownTimer);
+            let left = sec;
+            const btn = document.getElementById('resendOtpBtn');
+            const timerTxt = document.getElementById('resendTimerText');
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            timerTxt.innerText = `(${left}s)`;
+
+            resendCountdownTimer = setInterval(() => {
+                left--;
+                if (left <= 0) {
+                    clearInterval(resendCountdownTimer);
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    timerTxt.innerText = '';
+                } else {
+                    timerTxt.innerText = `(${left}s)`;
+                }
+            }, 1000);
+        }
+
+        async function submitResendOTP() {
+            const btn = document.getElementById('resendOtpBtn');
+            if (btn.disabled) return;
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/resend-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: otpEmail, purpose: otpPurpose })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showOtpAlert(data.detail || "Could not resend code.");
+                    return;
+                }
+                showOtpAlert("A fresh 6-digit code has been sent!", false);
+                startResendCountdown(60);
+            } catch (e) {
+                showOtpAlert("Connection error.");
+            }
+        }
+
+        async function submitVerifyOTP() {
+            const code = document.getElementById('otpCodeInput').value.trim();
+            const btn = document.getElementById('verifyOtpBtn');
+
+            if (!code || code.length !== 6) {
+                showOtpAlert("Please enter the complete 6-digit verification code.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Verifying...";
+
+            const endpoint = otpPurpose === "login_otp" ? "/api/auth/login-otp/verify" : "/api/auth/verify-otp";
+
+            try {
+                const res = await fetch(`${API_BASE}${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: otpEmail,
+                        code: code,
+                        purpose: otpPurpose,
+                        claim_token: currentClaimToken
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showOtpAlert(data.detail || "Invalid or expired code.");
+                    return;
+                }
+
+                closeAuthModal();
+                await fetchCurrentUser();
+
+                if (data.claimed_report) {
+                    sessionStorage.removeItem('ic_claim_token');
+                    currentClaimToken = null;
+                    renderFullReport(data.claimed_report);
+                    showPage('page-result');
+                }
+            } catch (err) {
+                showOtpAlert("Connection error. Please try again.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Verify & Unlock Account";
+            }
+        }
+
+        async function claimAndUnlock(claimToken) {
+            try {
+                const res = await fetch(`${API_BASE}/api/interviews/claim`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ claim_token: claimToken })
+                });
+                const data = await res.json();
+                if (res.ok && !data.error) {
+                    sessionStorage.removeItem('ic_claim_token');
+                    currentClaimToken = null;
+                    renderFullReport(data);
+                    showPage('page-result');
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function renderFullReport(data) {
+            document.getElementById('resultLoading').classList.add('hidden');
+            document.getElementById('lockedScorecard').classList.add('hidden');
+            document.getElementById('resultContent').classList.remove('hidden');
+
+            const dashBtn = document.getElementById('btnDashboardResult');
+            if (dashBtn) {
+                if (currentUser) {
+                    dashBtn.classList.remove('hidden');
+                    dashBtn.classList.add('inline-flex');
+                } else {
+                    dashBtn.classList.add('hidden');
+                    dashBtn.classList.remove('inline-flex');
+                }
+            }
+
+            const score = data.score ?? 0;
+            const scoreEl = document.getElementById('finalScoreText');
+            scoreEl.innerText = score;
+            scoreEl.className = score < 40
+                ? 'font-mono text-4xl font-extrabold text-red-400'
+                : score < 70
+                    ? 'font-mono text-4xl font-extrabold text-amber-400'
+                    : 'font-mono text-4xl font-extrabold text-emerald-400';
+
+            const isUrdu = selectedLanguage === 'ur';
+            const sumEl = document.getElementById('summaryText');
+            if (sumEl) {
+                sumEl.innerText = data.summary || '';
+                if (isUrdu) {
+                    sumEl.setAttribute('dir', 'rtl');
+                    sumEl.classList.add('font-urdu');
+                } else {
+                    sumEl.setAttribute('dir', 'ltr');
+                    sumEl.classList.remove('font-urdu');
+                }
+            }
+            document.getElementById('verdictBadge').innerText = data.verdict || 'Completed';
+
+            const tech = data.technical_score ?? 0;
+            const comm = data.communication_score ?? 0;
+            document.getElementById('techScoreVal').innerText = `${tech}%`;
+            document.getElementById('techScoreBar').style.width = `${tech}%`;
+            document.getElementById('commScoreVal').innerText = `${comm}%`;
+            document.getElementById('commScoreBar').style.width = `${comm}%`;
+
+            const strengthsUl = document.getElementById('strengthsList');
+            strengthsUl.innerHTML = '';
+            (data.strengths || []).forEach(s => {
+                const li = document.createElement('li');
+                li.innerText = s;
+                strengthsUl.appendChild(li);
+            });
+
+            const impUl = document.getElementById('improvementsList');
+            impUl.innerHTML = '';
+            (data.improvements || []).forEach(i => {
+                const li = document.createElement('li');
+                li.innerText = i;
+                impUl.appendChild(li);
+            });
+
+            const transcriptDiv = document.getElementById('finalTranscript');
+            transcriptDiv.innerHTML = '';
+            (data.transcript || []).forEach(m => {
+                const row = document.createElement('div');
+                row.className = m.role === 'user'
+                    ? 'bg-blue-50/70 border border-blue-200 p-3.5 rounded-xl'
+                    : 'bg-glass border border-slate-200 p-3.5 rounded-xl';
+
+                const who = document.createElement('span');
+                who.className = `font-mono font-bold text-[11px] uppercase ${m.role === 'user' ? 'text-crest' : 'text-navy'}`;
+                who.innerText = m.role === 'user' ? 'You:' : 'Alex (Interviewer):';
+
+                const txt = document.createElement('p');
+                txt.className = 'text-slateink mt-1 leading-relaxed';
+                txt.innerText = m.content;
+
+                row.appendChild(who);
+                row.appendChild(txt);
+                transcriptDiv.appendChild(row);
+            });
+        }
+
+        // ===================== انٹرویو API کالز =====================
+        async function startInterview() {
+            const jobRole = document.getElementById('jobRoleInput').value.trim();
+            const styleEl = document.getElementById('interviewStyleSelect');
+            const interviewStyle = styleEl ? styleEl.value : 'Balanced Mix (General + Role-Specific)';
+            const focusEl = document.getElementById('focusDetailsInput');
+            const focusDetails = focusEl ? focusEl.value.trim() : '';
+
+            const errorEl = document.getElementById('setupError');
+            const startBtn = document.getElementById('startBtn');
+
+            if (!jobRole) {
+                errorEl.innerText = 'Please enter your target job title or field first.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+            startBtn.disabled = true;
+            startBtn.innerText = 'Entering room...';
+
+            try {
+                const res = await fetch(`${API_BASE}/start-interview`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        job_role: jobRole,
+                        experience_level: selectedLevel,
+                        interview_style: interviewStyle,
+                        focus_details: focusDetails,
+                        article_slug: activeArticleSlug || null,
+                        language: selectedLanguage
+                    })
+                });
+                const data = await res.json();
+
+                if (data.auth_required) {
+                    closeSetupModal();
+                    openAuthModal('signup');
+                    showAuthAlert(data.error || "Please sign up or log in to start an interview session.", false);
+                    return;
+                }
+
+                if (data.limit_reached || data.error) {
+                    errorEl.innerText = data.error;
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+
+                closeSetupModal();
+                currentSessionId = data.session_id;
+                micSessionEpoch = 0;
+                committedTranscript = '';
+                interimTranscript = '';
+                document.getElementById('answerInput').value = '';
+                toggleClearButton(false);
+                document.getElementById('chatContainer').innerHTML = '';
+                document.getElementById('questionCounter').innerText = 'Answers: 0';
+
+                // سیشن بیجز اپڈیٹ کریں
+                const roleBadge = document.getElementById('sessionRoleBadge');
+                if (roleBadge) roleBadge.innerText = `${selectedLevel} • ${jobRole}`;
+                const styleBadge = document.getElementById('sessionStyleBadge');
+                if (styleBadge) styleBadge.innerText = interviewStyle.split(' ')[0] + ' ' + (interviewStyle.split(' ')[1] || '');
+                const navRole = document.getElementById('navRoleBadge');
+                if (navRole) navRole.innerText = `${selectedLevel} ${jobRole}`;
+
+                // Handle Language Mode (Urdu vs English)
+                const isUrdu = selectedLanguage === 'ur';
+                const langBadge = document.getElementById('sessionLangBadge');
+                if (langBadge) {
+                    if (isUrdu) langBadge.classList.remove('hidden');
+                    else langBadge.classList.add('hidden');
+                }
+
+                const chatCont = document.getElementById('chatContainer');
+                const ansInput = document.getElementById('answerInput');
+                const voiceAccent = document.getElementById('voiceAccentSelect');
+
+                if (isUrdu) {
+                    if (chatCont) {
+                        chatCont.setAttribute('dir', 'rtl');
+                        chatCont.classList.add('font-urdu');
+                    }
+                    if (ansInput) {
+                        ansInput.setAttribute('dir', 'rtl');
+                        ansInput.classList.add('font-urdu');
+                        ansInput.placeholder = "اپنا جواب یہاں لکھیں یا مائک سے بولیں...";
+                    }
+                    if (voiceAccent) {
+                        voiceAccent.value = 'ur-PK';
+                        updateRecognitionLanguage();
+                    }
+                } else {
+                    if (chatCont) {
+                        chatCont.setAttribute('dir', 'ltr');
+                        chatCont.classList.remove('font-urdu');
+                    }
+                    if (ansInput) {
+                        ansInput.setAttribute('dir', 'ltr');
+                        ansInput.classList.remove('font-urdu');
+                        ansInput.placeholder = "Type your answer or speak naturally using the mic...";
+                    }
+                    if (voiceAccent) {
+                        const savedAccent = localStorage.getItem('ic_preferred_accent') || 'en-IN';
+                        voiceAccent.value = savedAccent === 'ur-PK' ? 'en-IN' : savedAccent;
+                        updateRecognitionLanguage();
+                    }
+                }
+
+                showPage('page-interview');
+                startTimer();
+                await deliverAiResponse(data.ai_message, true);
+
+            } catch (err) {
+                errorEl.innerText = 'Backend server is not running. Start it with: uvicorn main:app --reload';
+                errorEl.classList.remove('hidden');
+            } finally {
+                startBtn.disabled = false;
+                startBtn.innerHTML = '<span>Enter Interview Room</span><span>→</span>';
+            }
+        }
+
+        async function sendAnswer() {
+            if (isSending) return;
+            const input = document.getElementById('answerInput');
+            const userText = input ? input.value.trim() : '';
+            if (!userText || !currentSessionId) return;
+
+            isSending = true;
+
+            // اہم فکس: micSessionEpoch انکریمنٹ کریں تاکہ پچھلی آواز کے لیٹ ایونٹس ان پٹ باکس میں دوبارہ نہ آئیں
+            micSessionEpoch++;
+            committedTranscript = '';
+            interimTranscript = '';
+
+            if (recognition && isListening) {
+                try { recognition.abort(); } catch (e) {}
+                isListening = false;
+            }
+            window.speechSynthesis.cancel();
+            clearTimeout(alexSafetyTimer);
+
+            appendChatMessage('user', userText);
+            input.value = '';
+            toggleClearButton(false);
+
+            const sendBtn = document.getElementById('sendBtn');
+            if (sendBtn) {
+                sendBtn.disabled = true;
+                sendBtn.innerText = '...';
+            }
+
+            setAvatarState('thinking');
+            document.getElementById('liveSubtitle').innerText = 'Alex is evaluating your answer...';
+
+            try {
+                const res = await fetch(`${API_BASE}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session_id: currentSessionId, user_message: userText })
+                });
+                const data = await res.json();
+
+                if (data.error) {
+                    appendChatMessage('assistant', 'Notice: ' + data.error);
+                    setAvatarState('idle');
+                    return;
+                }
+
+                const counter = document.getElementById('questionCounter');
+                if (counter) counter.innerText = `Answers: ${data.turn_count}`;
+                await deliverAiResponse(data.ai_message, false);
+
+            } catch (err) {
+                appendChatMessage('assistant', 'Connection error. Make sure the FastAPI backend is running.');
+                setAvatarState('idle');
+            } finally {
+                isSending = false;
+                if (sendBtn) {
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = '<span>Send</span><span>→</span>';
+                }
+            }
+        }
+
+        async function finishInterview() {
+            if (!currentSessionId) return;
+
+            stopCurrentTtsAudio();
+            window.speechSynthesis.cancel();
+            clearTimeout(alexSafetyTimer);
+            alexIsSpeaking = false;
+            micModeActive = false;
+            updateHandsFreeIndicator(false);
+            stopMicListening();
+            setAvatarState('idle');
+            clearInterval(timerInterval);
+
+            showPage('page-result');
+            document.getElementById('resultLoading').classList.remove('hidden');
+            document.getElementById('lockedScorecard').classList.add('hidden');
+            document.getElementById('resultContent').classList.add('hidden');
+
+            const sessionToFinish = currentSessionId;
+            currentSessionId = null;
+
+            try {
+                const res = await fetch(`${API_BASE}/end-interview`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session_id: sessionToFinish })
+                });
+                const data = await res.json();
+
+                if (data.error) {
+                    alert('Evaluation Error: ' + data.error);
+                    resetToHome();
+                    return;
+                }
+
+                // --- Option B: Handle Locked Scorecard for Guests ---
+                if (data.locked) {
+                    document.getElementById('resultLoading').classList.add('hidden');
+                    document.getElementById('resultContent').classList.add('hidden');
+                    const lockedEl = document.getElementById('lockedScorecard');
+                    lockedEl.classList.remove('hidden');
+
+                    currentClaimToken = data.claim_token;
+                    sessionStorage.setItem('ic_claim_token', data.claim_token);
+                    return;
+                }
+
+                // Logged-in full report
+                renderFullReport(data);
+                fetchCurrentUser();
+
+            } catch (err) {
+                alert('Error connecting to backend for evaluation.');
+                resetToHome();
+            }
+        }
+
+        function resetToHome() {
+            stopCurrentTtsAudio();
+            currentSessionId = null;
+            isSending = false;
+            micModeActive = false;
+            updateHandsFreeIndicator(false);
+            stopMicListening();
+            setAvatarState('idle');
+            committedTranscript = '';
+            interimTranscript = '';
+            document.getElementById('chatContainer').innerHTML = '';
+            document.getElementById('answerInput').value = '';
+            const ansInput = document.getElementById('answerInput');
+            if (ansInput) {
+                ansInput.setAttribute('dir', 'ltr');
+                ansInput.classList.remove('font-urdu');
+                ansInput.placeholder = "Type your answer or speak naturally using the mic...";
+            }
+            const chatCont = document.getElementById('chatContainer');
+            if (chatCont) {
+                chatCont.setAttribute('dir', 'ltr');
+                chatCont.classList.remove('font-urdu');
+            }
+            toggleClearButton(false);
+            document.getElementById('lockedScorecard').classList.add('hidden');
+            document.getElementById('resultContent').classList.add('hidden');
+            showPage('page-home');
+        }
+    </script>
+</body>
+</html>

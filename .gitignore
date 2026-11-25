@@ -1,0 +1,22 @@
+# Secrets
+.env
+client_secret*.json
+
+# Database files
+*.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

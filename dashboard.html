@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard — InterviewCrest</title>
+    <meta name="description" content="View your interview performance history, score progression charts, mistake breakdown, and personal progress on InterviewCrest.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M32 6L35 13L42 16L35 19L32 26L29 19L22 16L29 13Z' fill='%2338BDF8'/%3E%3Cpath d='M13 24L32 18L51 24V38C51 47 42.5 53.5 32 57C21.5 53.5 13 47 13 38V24Z' fill='none' stroke='%233B82F6' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M20 40L27 31L33 37L39 30L44 39' fill='none' stroke='%2338BDF8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        crest: '#3B82F6',
+                        glass: '#F8FAFC',
+                        spark: '#38BDF8',
+                        slateink: '#475569',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js for Score Trend Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #reportModalContent, #reportModalContent * { visibility: visible; }
+            #reportModalContent {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-glass text-navy font-sans antialiased min-h-screen flex flex-col selection:bg-crest selection:text-white overflow-x-hidden">
+
+    <!-- ===================== Header Navigation ===================== -->
+    <header class="bg-navy text-white border-b border-slate-800 sticky top-0 z-40 no-print min-h-[76px] sm:min-h-[88px] flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full py-2 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2.5 py-1 shrink-0">
+                <img src="/static/logo.png" alt="InterviewCrest Logo" class="h-14 sm:h-16 lg:h-20 w-auto object-contain"
+                     onerror="this.style.display='none'; document.getElementById('dashFallbackLogo').classList.remove('hidden');">
+                <div id="dashFallbackLogo" class="hidden flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center">
+                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                            <path d="M18 3L20 7.5L24.5 9.5L20 11.5L18 16L16 11.5L11.5 9.5L16 7.5L18 3Z" fill="#38BDF8"/>
+                            <path d="M7 13L18 9L29 13V22C29 27.5 24 31.5 18 33.5C12 31.5 7 27.5 7 22V13Z" stroke="#3B82F6" stroke-width="2.2" stroke-linejoin="round"/>
+                            <path d="M11 23L15.5 17.5L19 21L22.5 17L25 22" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="font-heading text-2xl font-extrabold tracking-tight text-white">Interview<span class="text-crest">Crest</span></span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
+                <a href="/dashboard" class="text-white font-semibold flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/?start=1" class="bg-crest hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5">
+                    <span>+ New Interview</span>
+                </a>
+                <div class="flex items-center gap-3 pl-3 border-l border-slate-800">
+                    <button type="button" onclick="openProfileModal()" class="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700 transition px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs" title="Profile Settings">
+                        <span class="w-6 h-6 rounded-full bg-crest text-white font-bold flex items-center justify-center text-xs font-mono" id="navUserInitial">U</span>
+                        <span id="navHeaderName" class="font-semibold text-slate-100">Loading...</span>
+                        <span id="navProLabel" class="hidden text-[10px] font-mono text-slate-400 font-semibold uppercase">PRO</span>
+                    </button>
+                    <button type="button" onclick="handleLogout()" class="text-xs text-slate-400 hover:text-red-400 font-medium transition">
+                        Log Out
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Mobile Controls -->
+            <div class="flex md:hidden items-center gap-2">
+                <a href="/?start=1" class="bg-crest hover:bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                    + New
+                </a>
+                <button type="button" onclick="openProfileModal()" class="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-spark text-xs font-mono font-bold" id="mobileUserInitial">
+                    U
+                </button>
+                <button type="button" onclick="toggleMobileDashMenu()" class="p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileDashDrawer" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-2.5 text-sm text-slate-200">
+            <a href="/dashboard" class="block py-1.5 text-spark font-semibold">Dashboard Overview</a>
+            <a href="/" class="block py-1.5 hover:text-white">Home Page</a>
+            <a href="/?start=1" class="block py-1.5 text-crest font-semibold">+ Start New Interview</a>
+            <button type="button" onclick="openProfileModal(); toggleMobileDashMenu();" class="block w-full text-left py-1.5 hover:text-white">Profile Settings</button>
+            <button type="button" onclick="handleLogout()" class="block w-full text-left py-1.5 text-red-400 font-medium">Log Out</button>
+        </div>
+    </header>
+
+    <!-- ===================== Main Content ===================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+        <!-- Welcome Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+            <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-crest bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md">Candidate Portal</span>
+                <h1 class="font-heading text-3xl font-extrabold text-navy mt-2">
+                    Welcome back, <span id="welcomeUserName" class="text-crest">Candidate</span>
+                </h1>
+                <p class="text-slateink text-sm mt-0.5" id="welcomeUserSub">Track your interview scoring trajectory and domain gap audits.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/?start=1" class="bg-crest hover:bg-blue-600 text-white font-heading font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-sm flex items-center gap-2">
+                    <span>Practice With Alex</span>
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- KPI Summary Cards (4 Cards) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Total Interviews -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-crest text-xl font-bold">
+                    📝
+                </div>
+                <div>
+                    <p class="text-xs font-mono uppercase text-slateink font-semibold">Total Sessions</p>
+                    <p class="font-mono text-2xl font-extrabold text-navy" id="kpiTotalInterviews">0</p>
+                </div>
+            </div>
+
+            <!-- Average Score -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 text-xl font-bold">
+                    🎯
+                </div>
+                <div>
+                    <p class="text-xs font-mono uppercase text-slateink font-semibold">Average Score</p>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="font-mono text-2xl font-extrabold text-navy" id="kpiAverageScore">0</span>
+                        <span class="font-mono text-xs text-slate-400">/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Best -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 text-xl font-bold">
+                    🏆
+                </div>
+                <div>
+                    <p class="text-xs font-mono uppercase text-slateink font-semibold">Personal Best</p>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="font-mono text-2xl font-extrabold text-navy" id="kpiHighestScore">0</span>
+                        <span class="font-mono text-xs text-slate-400">/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Practice Quota -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-600 text-xl font-bold">
+                    ⚡
+                </div>
+                <div class="flex-1">
+                    <p class="text-xs font-mono uppercase text-slateink font-semibold">Daily Quota</p>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono text-xl font-bold text-navy" id="kpiRemainingSessions">3 / 3</span>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-50 text-crest border border-blue-200 font-bold uppercase" id="kpiPlanBadge">Free</span>
+                    </div>
+                    <button type="button" id="dashProWaitlistTrigger" onclick="openDashWaitlistModal()"
+                        class="hidden text-[11px] text-purple-600 hover:text-purple-700 font-semibold mt-1 transition">
+                        Join Pro Waitlist →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Score Progress & Skill Breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Score Trend Chart -->
+            <div class="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="font-heading text-lg font-bold text-navy">Performance Trajectory</h2>
+                        <p class="text-xs text-slateink">Score trend across your recent practice interviews.</p>
+                    </div>
+                    <span class="font-mono text-[11px] text-slate-400 bg-glass px-2.5 py-1 rounded-md border border-slate-200">
+                        Last 15 Sessions
+                    </span>
+                </div>
+                <div class="w-full h-64 sm:h-72 relative">
+                    <canvas id="scoreTrendChart"></canvas>
+                    <div id="chartEmptyState" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-white/90">
+                        <p class="text-sm font-semibold text-navy">No practice rounds recorded yet</p>
+                        <p class="text-xs text-slateink mt-1 mb-3">Complete an interview with Alex to see your score trajectory.</p>
+                        <a href="/?start=1" class="text-xs bg-crest hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg transition">
+                            Start First Interview →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Dimension Breakdown -->
+            <div class="lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                    <h2 class="font-heading text-lg font-bold text-navy mb-1">Dimension Audit</h2>
+                    <p class="text-xs text-slateink mb-6">Aggregated performance across core competencies.</p>
+
+                    <div class="space-y-5">
+                        <!-- Domain Accuracy -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-navy">Domain & Role Accuracy</span>
+                                <span class="font-mono text-crest" id="kpiAvgTech">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                <div id="kpiAvgTechBar" class="bg-crest h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Accuracy in role principles, concrete facts, and trade-offs.</p>
+                        </div>
+
+                        <!-- Communication Clarity -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-navy">Communication Conciseness</span>
+                                <span class="font-mono text-emerald-600" id="kpiAvgComm">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                <div id="kpiAvgCommBar" class="bg-emerald-500 h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Direct sentence opening, metric backing, and clean stops.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-slate-100 bg-glass -mx-6 -mb-6 p-5 rounded-b-2xl">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slateink font-medium">Smart Coaching Memory</span>
+                        <span class="font-mono text-[10px] text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-bold">Active</span>
+                    </div>
+                    <p class="text-[11px] text-slateink mt-1.5 leading-relaxed">
+                        Alex recalls your previous session mistakes for the same role and gently probes those gaps in future interviews.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved Interview History -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="font-heading text-xl font-bold text-navy">Interview History</h2>
+                    <p class="text-xs text-slateink">Review past evaluations, mistake audits, and full transcripts.</p>
+                </div>
+                <div class="w-full sm:w-72">
+                    <input type="text" id="interviewSearchInput" oninput="debounceInterviewSearch()" placeholder="Search by role or verdict..."
+                        class="w-full px-3.5 py-2 rounded-xl bg-glass border border-slate-300 text-xs text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white transition">
+                </div>
+            </div>
+
+            <!-- Desktop Table View -->
+            <div id="interviewsDesktopWrap" class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-400 bg-glass/60">
+                            <th class="py-3 px-4 font-semibold">Target Role</th>
+                            <th class="py-3 px-4 font-semibold">Level</th>
+                            <th class="py-3 px-4 font-semibold">Date</th>
+                            <th class="py-3 px-4 font-semibold text-center">Score</th>
+                            <th class="py-3 px-4 font-semibold">Verdict</th>
+                            <th class="py-3 px-4 font-semibold text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="interviewsTableBody" class="divide-y divide-slate-100">
+                        <tr>
+                            <td colspan="6" class="text-center py-10 text-slate-400 text-xs font-mono">
+                                Loading your interview history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Cards View -->
+            <div id="interviewsCardsMobile" class="grid grid-cols-1 gap-3 md:hidden">
+                <div class="text-center py-8 text-slate-400 text-xs font-mono">
+                    Loading your interview history...
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="noInterviewsEmpty" class="hidden text-center py-12">
+                <div class="w-12 h-12 bg-blue-50 text-crest rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                    🎯
+                </div>
+                <h3 class="font-heading text-base font-bold text-navy">No interviews found</h3>
+                <p class="text-xs text-slateink mt-1 max-w-sm mx-auto">Start a practice session with Alex to receive honest diagnostics and build your progress record.</p>
+                <a href="/?start=1" class="inline-block mt-4 text-xs font-bold bg-crest hover:bg-blue-600 text-white px-4 py-2 rounded-xl transition shadow-sm">
+                    Start Interview Session →
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================== Full Report Modal ===================== -->
+    <div id="reportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target === this) closeReportModal()">
+        <div id="reportModalContent" class="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl p-4 sm:p-6 sm:p-8 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6 no-print">
+                <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-bold text-crest bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md uppercase">Evaluation Report</span>
+                    <span id="modalReportDate" class="text-xs font-mono text-slate-400"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="window.print()" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+                        🖨️ Print / PDF
+                    </button>
+                    <button type="button" onclick="closeReportModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slateink flex items-center justify-center font-bold transition" aria-label="Close">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Report Header -->
+            <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-slate-200">
+                <div class="w-28 h-28 rounded-full border-4 border-slate-100 bg-navy text-white flex flex-col items-center justify-center shrink-0">
+                    <span id="modalScoreText" class="font-mono text-3xl font-extrabold text-spark">0</span>
+                    <span class="text-[10px] font-mono text-slate-300 uppercase">out of 100</span>
+                </div>
+                <div class="text-center sm:text-left flex-1">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
+                        <span id="modalVerdictBadge" class="font-mono text-xs px-2.5 py-0.5 rounded-full font-bold uppercase bg-blue-50 text-crest border border-blue-200">
+                            Verdict
+                        </span>
+                        <span id="modalRoleBadge" class="font-mono text-xs text-slate-500 font-semibold"></span>
+                    </div>
+                    <h3 class="font-heading text-xl font-extrabold text-navy" id="modalRoleTitle">Role Interview</h3>
+                    <p id="modalSummaryText" class="text-xs text-slateink leading-relaxed mt-1.5"></p>
+                </div>
+            </div>
+
+            <!-- Score Bars -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+                <div class="bg-glass p-3.5 rounded-xl border border-slate-200">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="font-semibold text-navy">Domain & Role Accuracy</span>
+                        <span id="modalTechScoreVal" class="font-mono font-bold text-crest">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div id="modalTechScoreBar" class="bg-crest h-full" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="bg-glass p-3.5 rounded-xl border border-slate-200">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="font-semibold text-navy">Communication Clarity</span>
+                        <span id="modalCommScoreVal" class="font-mono font-bold text-emerald-600">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div id="modalCommScoreBar" class="bg-emerald-500 h-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strengths & Gaps -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                <div class="bg-white border border-emerald-200 rounded-xl p-4">
+                    <h4 class="font-heading text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2">✅ Key Strengths</h4>
+                    <ul id="modalStrengthsList" class="space-y-1.5 text-xs text-slateink list-disc list-inside"></ul>
+                </div>
+                <div class="bg-white border border-amber-200 rounded-xl p-4">
+                    <h4 class="font-heading text-amber-700 text-xs font-bold uppercase tracking-wider mb-2">🎯 Exact Mistakes & Gaps</h4>
+                    <ul id="modalImprovementsList" class="space-y-1.5 text-xs text-slateink list-disc list-inside"></ul>
+                </div>
+            </div>
+
+            <!-- Transcript -->
+            <div class="bg-white border border-slate-200 rounded-xl p-4 mb-2">
+                <h4 class="font-heading text-navy text-xs font-bold uppercase tracking-wider mb-3">Interview Transcript</h4>
+                <div id="modalTranscript" class="space-y-2.5 max-h-60 overflow-y-auto pr-2 text-xs"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== Profile Settings Modal ===================== -->
+    <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target === this) closeProfileModal()">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeProfileModal()" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slateink flex items-center justify-center font-bold transition" aria-label="Close">
+                ✕
+            </button>
+
+            <div class="mb-5">
+                <span class="font-mono text-xs font-bold text-crest uppercase">Account Settings</span>
+                <h2 class="font-heading text-xl font-extrabold text-navy mt-1">Profile Details</h2>
+            </div>
+
+            <form onsubmit="event.preventDefault(); submitProfileUpdate();" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Full Name</label>
+                    <input type="text" id="profNameInput" required
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Email Address <span class="text-slate-400 font-normal">(Read-only)</span></label>
+                    <input type="email" id="profEmailInput" readonly
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm text-slate-500 cursor-not-allowed">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Phone Number <span class="text-slate-400 font-normal">(Optional)</span></label>
+                    <input type="tel" id="profPhoneInput" placeholder="+92 300 1234567"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Current Membership Plan</label>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                        <div>
+                            <p class="font-bold text-navy" id="profPlanName">Free Plan</p>
+                            <p class="text-slateink">3 practice rounds per day</p>
+                        </div>
+                        <span class="font-mono text-[11px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">Active</span>
+                    </div>
+                </div>
+
+                <button type="submit" id="profSaveBtn"
+                    class="w-full bg-crest hover:bg-blue-600 text-white font-heading font-bold py-3 rounded-xl transition shadow text-sm mt-3">
+                    Save Profile Changes
+                </button>
+            </form>
+
+            <p id="profAlert" class="text-xs text-center mt-3 hidden p-2.5 rounded-lg"></p>
+        </div>
+    </div>
+
+    <!-- ===================== Pro Waitlist Modal ===================== -->
+    <div id="dashWaitlistModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target === this) closeDashWaitlistModal()">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeDashWaitlistModal()" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slateink flex items-center justify-center font-bold transition" aria-label="Close">
+                ✕
+            </button>
+
+            <div class="mb-5 text-center">
+                <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-2.5 text-xl font-bold">
+                    💎
+                </div>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-md">Pro Plan Early Access</span>
+                <h2 class="font-heading text-xl font-extrabold text-navy mt-1.5">Join the Pro Waitlist</h2>
+                <p class="text-xs text-slateink mt-1">Get priority notification, unlimited daily practice rounds, and senior diagnostic reports when Pro launches.</p>
+            </div>
+
+            <form id="dashWaitlistForm" onsubmit="event.preventDefault(); submitDashWaitlist();" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Your Email Address</label>
+                    <input type="email" id="dashWaitlistEmail" required readonly
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm text-slate-600 cursor-not-allowed">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Target Profession / Seniority <span class="text-slate-400 font-normal">(Optional)</span></label>
+                    <input type="text" id="dashWaitlistField" placeholder="e.g. Senior Tech Lead, Director of Operations..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white">
+                </div>
+
+                <button type="submit" id="dashWaitlistBtn"
+                    class="w-full bg-purple-600 hover:bg-purple-700 text-white font-heading font-bold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 text-sm mt-2">
+                    <span>Reserve My Early Access</span>
+                    <span>→</span>
+                </button>
+            </form>
+
+            <div id="dashWaitlistFeedback" class="hidden text-center py-4">
+                <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-2 text-lg font-bold">
+                    ✓
+                </div>
+                <h3 class="font-heading font-bold text-navy text-sm" id="dashWaitlistFeedbackTitle">You're on the list!</h3>
+                <p class="text-xs text-slateink mt-1" id="dashWaitlistFeedbackMsg"></p>
+                <button type="button" onclick="closeDashWaitlistModal()" class="mt-4 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl transition">
+                    Done
+                </button>
+            </div>
+
+            <p id="dashWaitlistAlert" class="text-xs text-center mt-3 hidden p-2.5 rounded-lg"></p>
+        </div>
+    </div>
+
+    <!-- ===================== Footer ===================== -->
+    <footer class="bg-navy text-slate-400 border-t border-slate-800 py-6 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <p>© 2026 InterviewCrest.com • All rights reserved.</p>
+            <div class="flex items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy" class="hover:text-white transition">Privacy</a>
+                <a href="/terms" class="hover:text-white transition">Terms</a>
+                <a href="/contact" class="hover:text-white transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== Dashboard JavaScript ===================== -->
+    <script>
+        const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
+        let currentUser = null;
+        let trendChart = null;
+        let searchTimeout = null;
+
+        function toggleMobileDashMenu() {
+            document.getElementById('mobileDashDrawer').classList.toggle('hidden');
+        }
+
+        async function initDashboard() {
+            try {
+                const res = await fetch(`${API_BASE}/api/dashboard/stats`);
+                if (res.status === 401) {
+                    window.location.href = '/?login=1';
+                    return;
+                }
+                const data = await res.json();
+                currentUser = data.user;
+                renderDashboardStats(data);
+                fetchInterviews();
+            } catch (err) {
+                console.error("Dashboard init error:", err);
+            }
+        }
+
+        function renderDashboardStats(data) {
+            const user = data.user || {};
+            const quota = data.quota || {};
+            const metrics = data.metrics || {};
+            const trend = data.trend || [];
+
+            const firstName = (user.name || 'Candidate').split(' ')[0];
+            document.getElementById('welcomeUserName').innerText = firstName;
+            document.getElementById('navHeaderName').innerText = firstName;
+            document.getElementById('welcomeUserSub').innerText = `Member since ${user.created_at || '2026'}. Here is your diagnostic progress breakdown.`;
+
+            const initial = (firstName[0] || 'U').toUpperCase();
+            document.getElementById('navUserInitial').innerText = initial;
+            document.getElementById('mobileUserInitial').innerText = initial;
+
+            // KPIs
+            document.getElementById('kpiTotalInterviews').innerText = metrics.total_interviews || 0;
+
+            const avgScore = metrics.average_score || 0;
+            const avgEl = document.getElementById('kpiAverageScore');
+            avgEl.innerText = avgScore;
+            avgEl.className = avgScore < 40
+                ? "font-mono text-2xl font-extrabold text-red-500"
+                : avgScore < 70
+                    ? "font-mono text-2xl font-extrabold text-amber-500"
+                    : "font-mono text-2xl font-extrabold text-emerald-500";
+
+            document.getElementById('kpiHighestScore').innerText = metrics.highest_score || 0;
+
+            const isPro = user.plan === 'pro';
+            const rem = quota.sessions_remaining ?? 3;
+            document.getElementById('kpiRemainingSessions').innerText = isPro ? 'Unlimited' : `${rem} / 3`;
+            document.getElementById('kpiPlanBadge').innerText = isPro ? 'Pro' : 'Free';
+            const proLbl = document.getElementById('navProLabel');
+            if (proLbl) {
+                if (isPro) proLbl.classList.remove('hidden');
+                else proLbl.classList.add('hidden');
+            }
+
+            const waitlistBtn = document.getElementById('dashProWaitlistTrigger');
+            if (waitlistBtn) {
+                if (user.plan === 'pro') {
+                    waitlistBtn.classList.add('hidden');
+                } else {
+                    waitlistBtn.classList.remove('hidden');
+                }
+            }
+
+            // Skill Dimension bars
+            const avgTech = metrics.average_technical || 0;
+            const avgComm = metrics.average_communication || 0;
+            document.getElementById('kpiAvgTech').innerText = `${avgTech}%`;
+            document.getElementById('kpiAvgTechBar').style.width = `${avgTech}%`;
+            document.getElementById('kpiAvgComm').innerText = `${avgComm}%`;
+            document.getElementById('kpiAvgCommBar').style.width = `${avgComm}%`;
+
+            renderTrendChart(trend);
+        }
+
+        function renderTrendChart(trendData) {
+            const emptyEl = document.getElementById('chartEmptyState');
+            if (!trendData || trendData.length === 0) {
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+            emptyEl.classList.add('hidden');
+
+            const ctx = document.getElementById('scoreTrendChart').getContext('2d');
+            const labels = trendData.map((t, idx) => t.date || `Session ${idx + 1}`);
+            const scores = trendData.map(t => t.score);
+            const roles = trendData.map(t => t.job_role);
+
+            if (trendChart) trendChart.destroy();
+
+            trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Overall Score (0-100)',
+                        data: scores,
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.08)',
+                        fill: true,
+                        tension: 0.35,
+                        pointBackgroundColor: '#38BDF8',
+                        pointBorderColor: '#0F172A',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: (items) => {
+                                    const idx = items[0].dataIndex;
+                                    return `${roles[idx]} (${labels[idx]})`;
+                                },
+                                label: (item) => ` Score: ${item.raw} / 100`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            grid: { color: '#F1F5F9' },
+                            ticks: {
+                                font: { family: '"JetBrains Mono"', size: 10 },
+                                stepSize: 20
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { family: '"Inter"', size: 10 },
+                                maxRotation: 0,
+                                autoSkip: true,
+                                maxTicksLimit: 8
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function debounceInterviewSearch() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const q = document.getElementById('interviewSearchInput').value.trim();
+                fetchInterviews(q);
+            }, 300);
+        }
+
+        async function fetchInterviews(query = '') {
+            try {
+                const url = query
+                    ? `${API_BASE}/api/dashboard/interviews?q=${encodeURIComponent(query)}`
+                    : `${API_BASE}/api/dashboard/interviews`;
+                const res = await fetch(url);
+                const data = await res.json();
+                renderInterviewsList(data.interviews || []);
+            } catch (err) {
+                console.error("Fetch interviews error:", err);
+            }
+        }
+
+        function renderInterviewsList(interviews) {
+            const tbody = document.getElementById('interviewsTableBody');
+            const mobileCards = document.getElementById('interviewsCardsMobile');
+            const desktopWrap = document.getElementById('interviewsDesktopWrap');
+            const empty = document.getElementById('noInterviewsEmpty');
+            tbody.innerHTML = '';
+            mobileCards.innerHTML = '';
+
+            if (!interviews || interviews.length === 0) {
+                if (desktopWrap) desktopWrap.classList.add('hidden');
+                mobileCards.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            if (desktopWrap) desktopWrap.classList.remove('hidden');
+            mobileCards.classList.remove('hidden');
+            empty.classList.add('hidden');
+
+            interviews.forEach(item => {
+                const score = item.score ?? 0;
+                const scoreBadgeClass = score < 40
+                    ? "bg-red-50 text-red-600 border-red-200"
+                    : score < 70
+                        ? "bg-amber-50 text-amber-600 border-amber-200"
+                        : "bg-emerald-50 text-emerald-600 border-emerald-200";
+
+                // 1. Desktop table row
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-glass/80 transition group";
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 font-heading font-bold text-navy">
+                        ${escapeHtml(item.job_role)}
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <span class="font-mono text-[10px] text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md uppercase font-semibold">
+                            ${escapeHtml(item.experience_level || 'Mid-Level')}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 font-mono text-xs text-slate-400">
+                        ${escapeHtml(item.created_at || '')}
+                    </td>
+                    <td class="py-3.5 px-4 text-center">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full border ${scoreBadgeClass}">
+                            ${score}/100
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <span class="font-mono text-xs font-semibold text-slate-600">
+                            ${escapeHtml(item.verdict || 'Completed')}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" onclick="openReportModal(${item.id})"
+                                class="text-xs font-heading font-bold text-crest hover:text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition">
+                                View Report
+                            </button>
+                            <button type="button" onclick="deleteInterview(${item.id})"
+                                class="text-xs text-slate-400 hover:text-red-500 p-1.5 rounded-lg transition" title="Delete record">
+                                🗑️
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+
+                // 2. Mobile stacked card
+                const card = document.createElement('div');
+                card.className = "bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h3 class="font-heading font-bold text-navy text-sm">${escapeHtml(item.job_role)}</h3>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="font-mono text-[10px] text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md uppercase font-semibold">
+                                    ${escapeHtml(item.experience_level || 'Mid-Level')}
+                                </span>
+                                <span class="font-mono text-[11px] text-slate-400">${escapeHtml(item.created_at || '')}</span>
+                            </div>
+                        </div>
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full border ${scoreBadgeClass}">
+                            ${score}/100
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+                        <span class="font-mono text-slate-600 font-medium">${escapeHtml(item.verdict || 'Completed')}</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openReportModal(${item.id})"
+                                class="font-heading font-bold text-crest bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1 rounded-lg transition">
+                                View Report
+                            </button>
+                            <button type="button" onclick="deleteInterview(${item.id})"
+                                class="text-slate-400 hover:text-red-500 p-1 rounded-lg transition" title="Delete record">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                `;
+                mobileCards.appendChild(card);
+            });
+        }
+
+        async function openReportModal(interviewId) {
+            try {
+                const res = await fetch(`${API_BASE}/api/dashboard/interviews/${interviewId}`);
+                if (!res.ok) {
+                    alert("Could not load interview report.");
+                    return;
+                }
+                const data = await res.json();
+
+                document.getElementById('modalReportDate').innerText = data.created_at || '';
+                document.getElementById('modalScoreText').innerText = data.score ?? 0;
+                document.getElementById('modalVerdictBadge').innerText = data.verdict || 'Completed';
+                document.getElementById('modalRoleBadge').innerText = data.experience_level || 'Mid-Level';
+                document.getElementById('modalRoleTitle').innerText = data.job_role || 'Target Role';
+                document.getElementById('modalSummaryText').innerText = data.summary || 'Summary not recorded.';
+
+                const tech = data.technical_score ?? 0;
+                const comm = data.communication_score ?? 0;
+                document.getElementById('modalTechScoreVal').innerText = `${tech}%`;
+                document.getElementById('modalTechScoreBar').style.width = `${tech}%`;
+                document.getElementById('modalCommScoreVal').innerText = `${comm}%`;
+                document.getElementById('modalCommScoreBar').style.width = `${comm}%`;
+
+                // Strengths
+                const strengthsUl = document.getElementById('modalStrengthsList');
+                strengthsUl.innerHTML = '';
+                (data.strengths || []).forEach(s => {
+                    const li = document.createElement('li');
+                    li.innerText = s;
+                    strengthsUl.appendChild(li);
+                });
+
+                // Improvements
+                const impUl = document.getElementById('modalImprovementsList');
+                impUl.innerHTML = '';
+                (data.improvements || []).forEach(i => {
+                    const li = document.createElement('li');
+                    li.innerText = i;
+                    impUl.appendChild(li);
+                });
+
+                // Transcript
+                const transcriptDiv = document.getElementById('modalTranscript');
+                transcriptDiv.innerHTML = '';
+                (data.transcript || []).forEach(m => {
+                    const row = document.createElement('div');
+                    row.className = m.role === 'user'
+                        ? 'bg-blue-50/70 border border-blue-200 p-2.5 rounded-xl'
+                        : 'bg-glass border border-slate-200 p-2.5 rounded-xl';
+
+                    const who = document.createElement('span');
+                    who.className = `font-mono font-bold text-[10px] uppercase ${m.role === 'user' ? 'text-crest' : 'text-navy'}`;
+                    who.innerText = m.role === 'user' ? 'You:' : 'Alex (Interviewer):';
+
+                    const txt = document.createElement('p');
+                    txt.className = 'text-slateink mt-0.5 leading-relaxed';
+                    txt.innerText = m.content;
+
+                    row.appendChild(who);
+                    row.appendChild(txt);
+                    transcriptDiv.appendChild(row);
+                });
+
+                document.getElementById('reportModal').classList.remove('hidden');
+            } catch (err) {
+                console.error("Open report modal error:", err);
+            }
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.add('hidden');
+        }
+
+        async function deleteInterview(interviewId) {
+            if (!confirm("Are you sure you want to delete this interview record? This action cannot be undone.")) {
+                return;
+            }
+            try {
+                const res = await fetch(`${API_BASE}/api/dashboard/interviews/${interviewId}`, {
+                    method: 'DELETE'
+                });
+                if (res.ok) {
+                    initDashboard();
+                } else {
+                    alert("Failed to delete interview record.");
+                }
+            } catch (e) {
+                alert("Connection error.");
+            }
+        }
+
+        function openProfileModal() {
+            if (!currentUser) return;
+            document.getElementById('profNameInput').value = currentUser.name || '';
+            document.getElementById('profEmailInput').value = currentUser.email || '';
+            document.getElementById('profPhoneInput').value = currentUser.phone_number || '';
+            document.getElementById('profPlanName').innerText = currentUser.plan === 'pro' ? 'Pro Plan — Unlimited' : 'Free Plan';
+            document.getElementById('profAlert').classList.add('hidden');
+            document.getElementById('profileModal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.add('hidden');
+        }
+
+        async function submitProfileUpdate() {
+            const name = document.getElementById('profNameInput').value.trim();
+            const phone = document.getElementById('profPhoneInput').value.trim();
+            const btn = document.getElementById('profSaveBtn');
+            const alertEl = document.getElementById('profAlert');
+
+            if (!name) {
+                alertEl.innerText = "Name is required.";
+                alertEl.className = "text-xs text-center mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700";
+                alertEl.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Saving changes...";
+
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/profile`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: name, phone_number: phone || null })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    alertEl.innerText = data.detail || "Failed to update profile.";
+                    alertEl.className = "text-xs text-center mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700";
+                    alertEl.classList.remove('hidden');
+                    return;
+                }
+
+                alertEl.innerText = "Profile updated successfully!";
+                alertEl.className = "text-xs text-center mt-3 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700";
+                alertEl.classList.remove('hidden');
+
+                currentUser = data.user;
+                document.getElementById('welcomeUserName').innerText = (currentUser.name || 'Candidate').split(' ')[0];
+                document.getElementById('navHeaderName').innerText = (currentUser.name || 'Candidate').split(' ')[0];
+
+                setTimeout(() => closeProfileModal(), 1200);
+            } catch (e) {
+                alertEl.innerText = "Connection error.";
+                alertEl.className = "text-xs text-center mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700";
+                alertEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Save Profile Changes";
+            }
+        }
+
+        async function handleLogout() {
+            try {
+                await fetch(`${API_BASE}/api/auth/logout`, { method: 'POST' });
+            } catch (e) {}
+            window.location.href = '/?login=1';
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function openDashWaitlistModal() {
+            if (!currentUser) return;
+            document.getElementById('dashWaitlistEmail').value = currentUser.email || '';
+            document.getElementById('dashWaitlistField').value = '';
+            document.getElementById('dashWaitlistForm').classList.remove('hidden');
+            document.getElementById('dashWaitlistFeedback').classList.add('hidden');
+            document.getElementById('dashWaitlistAlert').classList.add('hidden');
+            document.getElementById('dashWaitlistModal').classList.remove('hidden');
+        }
+
+        function closeDashWaitlistModal() {
+            document.getElementById('dashWaitlistModal').classList.add('hidden');
+        }
+
+        async function submitDashWaitlist() {
+            const email = document.getElementById('dashWaitlistEmail').value.trim();
+            const field = document.getElementById('dashWaitlistField').value.trim();
+            const btn = document.getElementById('dashWaitlistBtn');
+            const alertEl = document.getElementById('dashWaitlistAlert');
+            const form = document.getElementById('dashWaitlistForm');
+            const feedback = document.getElementById('dashWaitlistFeedback');
+
+            if (!email) return;
+            btn.disabled = true;
+            btn.innerText = "Reserving your spot...";
+            alertEl.classList.add('hidden');
+
+            try {
+                const res = await fetch(`${API_BASE}/api/pro-waitlist`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, target_field: field })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    form.classList.add('hidden');
+                    feedback.classList.remove('hidden');
+                    document.getElementById('dashWaitlistFeedbackTitle').innerText = data.status === 'already_joined' ? "Already on the list!" : "You're on the list!";
+                    document.getElementById('dashWaitlistFeedbackMsg').innerText = data.message;
+                } else {
+                    alertEl.innerText = data.detail || "Could not join waitlist.";
+                    alertEl.className = "text-xs text-center mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700";
+                    alertEl.classList.remove('hidden');
+                }
+            } catch (e) {
+                alertEl.innerText = "Connection error. Please try again.";
+                alertEl.className = "text-xs text-center mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700";
+                alertEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>Reserve My Early Access</span><span>→</span>`;
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeReportModal();
+                closeProfileModal();
+                closeDashWaitlistModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+</html>

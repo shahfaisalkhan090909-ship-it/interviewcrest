@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Executive Center — InterviewCrest</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M32 6L35 13L42 16L35 19L32 26L29 19L22 16L29 13Z' fill='%2338BDF8'/%3E%3Cpath d='M13 24L32 18L51 24V38C51 47 42.5 53.5 32 57C21.5 53.5 13 47 13 38V24Z' fill='none' stroke='%233B82F6' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M20 40L27 31L33 37L39 30L44 39' fill='none' stroke='%2338BDF8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        crest: '#3B82F6',
+                        glass: '#F8FAFC',
+                        spark: '#38BDF8',
+                        slateink: '#475569',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-glass text-navy font-sans antialiased min-h-screen flex flex-col selection:bg-crest selection:text-white overflow-x-hidden">
+
+    <!-- ===================== 1. Admin Login Gate ===================== -->
+    <div id="adminLoginSection" class="min-h-screen flex items-center justify-center p-4 bg-navy">
+        <div class="bg-white border border-slate-800 rounded-2xl w-full max-w-md p-7 sm:p-9 shadow-2xl relative">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 mb-3 text-crest text-2xl shadow-inner">
+                    🛡️
+                </div>
+                <h1 class="font-heading text-2xl font-extrabold text-navy">Interview<span class="text-crest">Crest</span></h1>
+                <p class="font-mono text-xs text-crest font-semibold uppercase tracking-wider mt-0.5">Admin Security Console</p>
+                <p class="text-xs text-slateink mt-2">Enter your master admin password to access the executive system.</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); submitAdminLogin();" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1.5">Master Password</label>
+                    <input type="password" id="adminPassInput" required placeholder="••••••••••••"
+                        class="w-full px-4 py-3 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white transition">
+                </div>
+                <button type="submit" id="adminLoginBtn"
+                    class="w-full bg-crest hover:bg-blue-600 text-white font-heading font-bold py-3.5 rounded-xl transition shadow flex items-center justify-center gap-2 text-sm">
+                    <span>Unlock Admin Panel</span>
+                    <span>→</span>
+                </button>
+            </form>
+
+            <p id="adminLoginAlert" class="text-xs text-center mt-3.5 hidden p-2.5 rounded-xl"></p>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+                <a href="/" class="text-xs text-slate-400 hover:text-navy transition font-medium">← Back to InterviewCrest Live Site</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== 2. Authenticated Admin Dashboard ===================== -->
+    <div id="adminDashboardSection" class="hidden min-h-screen flex flex-col">
+
+        <!-- Top Header Navigation -->
+        <header class="bg-navy text-white border-b border-slate-800 sticky top-0 z-40 min-h-[76px] sm:min-h-[88px] flex items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full py-2 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <a href="/admin" class="flex items-center gap-2.5 shrink-0">
+                        <img src="/static/logo.png" alt="InterviewCrest Logo" class="h-14 sm:h-16 lg:h-20 w-auto object-contain"
+                             onerror="this.style.display='none'; document.getElementById('adminFallbackLogo').classList.remove('hidden');">
+                        <div id="adminFallbackLogo" class="hidden flex items-center gap-2">
+                            <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center">
+                                <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+                                    <path d="M18 3L20 7.5L24.5 9.5L20 11.5L18 16L16 11.5L11.5 9.5L16 7.5L18 3Z" fill="#38BDF8"/>
+                                    <path d="M7 13L18 9L29 13V22C29 27.5 24 31.5 18 33.5C12 31.5 7 27.5 7 22V13Z" stroke="#3B82F6" stroke-width="2.2"/>
+                                    <path d="M11 23L15.5 17.5L19 21L22.5 17L25 22" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="font-heading text-xl font-extrabold text-white">Interview<span class="text-crest">Crest</span></span>
+                        </div>
+                    </a>
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-spark bg-slate-800/90 border border-slate-700 px-2.5 py-1 rounded-md">
+                        Executive Admin
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="/" target="_blank" rel="noopener noreferrer"
+                        class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 transition">
+                        <span>View Live Site</span>
+                        <span>↗</span>
+                    </a>
+                    <button type="button" onclick="refreshCurrentTab()"
+                        class="text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 transition flex items-center gap-1">
+                        <span>↻</span>
+                        <span class="hidden sm:inline">Refresh</span>
+                    </button>
+                    <button type="button" onclick="handleAdminLogout()"
+                        class="text-xs text-red-400 hover:text-red-300 px-3 py-1.5 rounded-lg border border-red-500/30 hover:bg-red-500/10 transition font-medium">
+                        Log Out
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Admin Content Container -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+            <!-- 4 Summary KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Total Registered Users -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-crest text-xl font-bold">
+                        👥
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-mono uppercase text-slateink font-semibold">Registered Users</p>
+                        <p class="font-mono text-2xl font-extrabold text-navy" id="kpiAdminUsers">0</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5"><span id="kpiAdminVerified" class="text-emerald-600 font-semibold font-mono">0</span> verified accounts</p>
+                    </div>
+                </div>
+
+                <!-- Total Interviews -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 text-xl font-bold">
+                        🎯
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-mono uppercase text-slateink font-semibold">Total Interviews</p>
+                        <p class="font-mono text-2xl font-extrabold text-navy" id="kpiAdminInterviews">0</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Avg Score: <span id="kpiAdminAvgScore" class="font-mono font-semibold text-crest">0</span>/100</p>
+                    </div>
+                </div>
+
+                <!-- Published Articles -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 text-xl font-bold">
+                        📚
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-mono uppercase text-slateink font-semibold">SEO Guides & Articles</p>
+                        <p class="font-mono text-2xl font-extrabold text-navy" id="kpiAdminArticles">0</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Published & indexed</p>
+                    </div>
+                </div>
+
+                <!-- Pro Waitlist Leads -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-600 text-xl font-bold">
+                        💎
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-mono uppercase text-slateink font-semibold">Pro Plan Waitlist</p>
+                        <p class="font-mono text-2xl font-extrabold text-navy" id="kpiAdminWaitlist">0</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5"><span id="kpiAdminProUsers" class="font-mono font-semibold text-purple-600">0</span> Pro active users</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation Bar -->
+            <div class="border-b border-slate-200 bg-white rounded-2xl px-3 py-2 shadow-sm flex items-center gap-2 overflow-x-auto">
+                <button type="button" onclick="switchAdminTab('articles')" id="tabBtn-articles"
+                    class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold transition flex items-center gap-2 shrink-0 bg-navy text-white shadow-sm">
+                    <span>📰</span>
+                    <span>SEO Articles CMS</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('users')" id="tabBtn-users"
+                    class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-medium text-slateink hover:text-navy hover:bg-slate-100 transition flex items-center gap-2 shrink-0">
+                    <span>👥</span>
+                    <span>Registered Users</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('waitlist')" id="tabBtn-waitlist"
+                    class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-medium text-slateink hover:text-navy hover:bg-slate-100 transition flex items-center gap-2 shrink-0">
+                    <span>💎</span>
+                    <span>Pro Plan Waitlist</span>
+                </button>
+            </div>
+
+            <!-- ===================== TAB 1: Articles & Guides (SEO CMS) ===================== -->
+            <section id="tabContent-articles" class="space-y-6">
+
+                <!-- Article Form Card (Create / Edit) -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase text-crest bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md" id="formModeBadge">
+                                Create Mode
+                            </span>
+                            <h2 class="font-heading text-lg font-bold text-navy mt-1" id="articleFormHeading">
+                                Publish New SEO Article or Guide
+                            </h2>
+                        </div>
+                        <button type="button" id="cancelEditBtn" onclick="resetArticleForm()" class="hidden text-xs text-slate-500 hover:text-red-500 font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">
+                            ✕ Cancel Edit
+                        </button>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); submitArticleForm();" class="space-y-4">
+                        <input type="hidden" id="articleEditId" value="">
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-navy mb-1">Article Title *</label>
+                                <input type="text" id="artTitleInput" required placeholder="e.g., 5 Follow-Up Questions Hiring Managers Ask in 2026"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-navy mb-1">Category *</label>
+                                <input type="text" id="artCategoryInput" required placeholder="Interview Strategy"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                                    <button type="button" onclick="setCategoryQuick('Interview Strategy')" class="text-[10px] bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-crest px-2 py-0.5 rounded font-mono">Strategy</button>
+                                    <button type="button" onclick="setCategoryQuick('Career Guide')" class="text-[10px] bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-crest px-2 py-0.5 rounded font-mono">Career</button>
+                                    <button type="button" onclick="setCategoryQuick('Mock Practice')" class="text-[10px] bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-crest px-2 py-0.5 rounded font-mono">Practice</button>
+                                    <button type="button" onclick="setCategoryQuick('Industry Prep')" class="text-[10px] bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-crest px-2 py-0.5 rounded font-mono">Industry</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-navy mb-1">Meta Summary (1-2 sentences for SEO & cards) *</label>
+                            <input type="text" id="artSummaryInput" required placeholder="Concise overview explaining key concepts covered in this guide..."
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-semibold text-navy">Article Body (Markdown Supported) *</label>
+                                <span class="text-[11px] font-mono text-slate-400">Use <code class="bg-slate-100 px-1 py-0.5 rounded text-navy">## Heading</code> and <code class="bg-slate-100 px-1 py-0.5 rounded text-navy">- Item</code></span>
+                            </div>
+                            <textarea id="artContentInput" rows="7" required placeholder="Write the complete article in Markdown..."
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-glass border border-slate-300 text-sm text-navy placeholder-slate-400 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white leading-relaxed"></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <span id="artFormAlert" class="text-xs font-medium"></span>
+                            <button type="submit" id="artSubmitBtn"
+                                class="bg-crest hover:bg-blue-600 text-white font-heading font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow">
+                                Publish Article Now
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Articles Published List -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="font-heading text-lg font-bold text-navy">Published Articles</h3>
+                            <p class="text-xs text-slateink">All live articles indexed on <code class="text-crest">/article/{slug}</code> and sitemap.</p>
+                        </div>
+                        <span class="font-mono text-xs text-slate-400 bg-glass px-2.5 py-1 rounded-md border border-slate-200" id="articlesCountBadge">
+                            0 Articles
+                        </span>
+                    </div>
+
+                    <!-- Desktop Table View -->
+                    <div id="articlesDesktopWrap" class="hidden md:block overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-400 bg-glass/60">
+                                    <th class="py-3 px-4 font-semibold">Title</th>
+                                    <th class="py-3 px-4 font-semibold">Category</th>
+                                    <th class="py-3 px-4 font-semibold">Date</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="articlesTableBody" class="divide-y divide-slate-100">
+                                <tr><td colspan="4" class="text-center py-8 text-xs text-slate-400 font-mono">Loading articles...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mobile Cards View -->
+                    <div id="articlesCardsMobile" class="grid grid-cols-1 gap-3 md:hidden">
+                        <div class="text-center py-6 text-xs text-slate-400 font-mono">Loading articles...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== TAB 2: Registered Users ===================== -->
+            <section id="tabContent-users" class="hidden space-y-6">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-100">
+                        <div>
+                            <h2 class="font-heading text-lg font-bold text-navy">Registered Candidate Accounts</h2>
+                            <p class="text-xs text-slateink">Manage candidate plans, usage metrics, and account status.</p>
+                        </div>
+                        <div class="w-full sm:w-80">
+                            <input type="text" id="userSearchInput" oninput="debounceUserSearch()" placeholder="Search by name, email, or phone..."
+                                class="w-full px-3.5 py-2 rounded-xl bg-glass border border-slate-300 text-xs text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-crest focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <!-- Desktop Table View -->
+                    <div id="usersDesktopWrap" class="hidden md:block overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-400 bg-glass/60">
+                                    <th class="py-3 px-4 font-semibold">Candidate</th>
+                                    <th class="py-3 px-4 font-semibold">Auth Provider</th>
+                                    <th class="py-3 px-4 font-semibold text-center">Sessions</th>
+                                    <th class="py-3 px-4 font-semibold">Plan</th>
+                                    <th class="py-3 px-4 font-semibold">Joined</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Plan Control</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody" class="divide-y divide-slate-100">
+                                <tr><td colspan="6" class="text-center py-8 text-xs text-slate-400 font-mono">Loading users...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mobile Cards View -->
+                    <div id="usersCardsMobile" class="grid grid-cols-1 gap-3 md:hidden">
+                        <div class="text-center py-6 text-xs text-slate-400 font-mono">Loading users...</div>
+                    </div>
+
+                    <div id="noUsersEmpty" class="hidden text-center py-10">
+                        <p class="text-xs text-slate-400 font-mono">No matching users found.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== TAB 3: Pro Waitlist ===================== -->
+            <section id="tabContent-waitlist" class="hidden space-y-6">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-100">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h2 class="font-heading text-lg font-bold text-navy">Pro Plan Waitlist Leads</h2>
+                                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200 font-bold" id="waitlistCountBadge">
+                                    0 leads
+                                </span>
+                            </div>
+                            <p class="text-xs text-slateink mt-0.5">High-intent candidates requesting unlimited interviews and senior diagnostic coaching.</p>
+                        </div>
+                        <div>
+                            <button type="button" onclick="downloadWaitlistCSV()"
+                                class="bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-xs px-4 py-2.5 rounded-xl transition shadow flex items-center gap-2">
+                                <span>📥 Download CSV</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Table View -->
+                    <div id="waitlistDesktopWrap" class="hidden md:block overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-400 bg-glass/60">
+                                    <th class="py-3 px-4 font-semibold">Email Address</th>
+                                    <th class="py-3 px-4 font-semibold">Target Profession / Field</th>
+                                    <th class="py-3 px-4 font-semibold">Joined At</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="waitlistTableBody" class="divide-y divide-slate-100">
+                                <tr><td colspan="4" class="text-center py-8 text-xs text-slate-400 font-mono">Loading waitlist...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mobile Cards View -->
+                    <div id="waitlistCardsMobile" class="grid grid-cols-1 gap-3 md:hidden">
+                        <div class="text-center py-6 text-xs text-slate-400 font-mono">Loading waitlist...</div>
+                    </div>
+
+                    <div id="noWaitlistEmpty" class="hidden text-center py-10">
+                        <p class="text-xs text-slate-400 font-mono">No waitlist entries yet.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-navy text-slate-400 border-t border-slate-800 py-6 mt-12 text-xs text-center">
+            <p>© 2026 InterviewCrest.com • Executive Administration Console</p>
+        </footer>
+    </div>
+
+    <!-- ===================== Admin JavaScript ===================== -->
+    <script>
+        const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
+        let currentTab = 'articles';
+        let cachedArticles = [];
+        let userSearchTimer = null;
+
+        function getAdminPass() {
+            return sessionStorage.getItem('ic_admin_pass') || '';
+        }
+
+        function setAdminPass(pass) {
+            sessionStorage.setItem('ic_admin_pass', pass);
+        }
+
+        function clearAdminPass() {
+            sessionStorage.removeItem('ic_admin_pass');
+        }
+
+        async function submitAdminLogin() {
+            const passInput = document.getElementById('adminPassInput');
+            const btn = document.getElementById('adminLoginBtn');
+            const alertEl = document.getElementById('adminLoginAlert');
+            const pass = passInput.value.trim();
+
+            if (!pass) return;
+            btn.disabled = true;
+            btn.innerText = "Verifying...";
+            alertEl.classList.add('hidden');
+
+            try {
+                const res = await fetch(`${API_BASE}/api/admin/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: pass })
+                });
+
+                if (res.ok) {
+                    setAdminPass(pass);
+                    showDashboard();
+                    loadAdminStats();
+                    loadArticles();
+                } else {
+                    alertEl.innerText = "Invalid master admin password. Access denied.";
+                    alertEl.className = "text-xs text-center mt-3.5 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700";
+                    alertEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                alertEl.innerText = "Connection error. Is the server running?";
+                alertEl.className = "text-xs text-center mt-3.5 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700";
+                alertEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>Unlock Admin Panel</span><span>→</span>`;
+            }
+        }
+
+        function showDashboard() {
+            document.getElementById('adminLoginSection').classList.add('hidden');
+            document.getElementById('adminDashboardSection').classList.remove('hidden');
+        }
+
+        function showLoginGate() {
+            clearAdminPass();
+            document.getElementById('adminDashboardSection').classList.add('hidden');
+            document.getElementById('adminLoginSection').classList.remove('hidden');
+            document.getElementById('adminPassInput').value = '';
+            document.getElementById('adminLoginAlert').classList.add('hidden');
+        }
+
+        function handleAdminLogout() {
+            showLoginGate();
+        }
+
+        // Helper for authenticated requests
+        async function adminFetch(endpoint, options = {}) {
+            const pass = getAdminPass();
+            if (!pass) {
+                showLoginGate();
+                throw new Error("No admin password in storage");
+            }
+            options.headers = options.headers || {};
+            options.headers['X-Admin-Password'] = pass;
+
+            const res = await fetch(`${API_BASE}${endpoint}`, options);
+            if (res.status === 401) {
+                showLoginGate();
+                throw new Error("Admin session expired or password invalid");
+            }
+            return res;
+        }
+
+        // ================= Tab Switching =================
+        function switchAdminTab(tabName) {
+            currentTab = tabName;
+            ['articles', 'users', 'waitlist'].forEach(t => {
+                const btn = document.getElementById(`tabBtn-${t}`);
+                const content = document.getElementById(`tabContent-${t}`);
+                if (t === tabName) {
+                    btn.className = "tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold transition flex items-center gap-2 shrink-0 bg-navy text-white shadow-sm";
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = "tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-medium text-slateink hover:text-navy hover:bg-slate-100 transition flex items-center gap-2 shrink-0";
+                    content.classList.add('hidden');
+                }
+            });
+
+            if (tabName === 'articles') loadArticles();
+            if (tabName === 'users') loadUsers();
+            if (tabName === 'waitlist') loadWaitlist();
+        }
+
+        function refreshCurrentTab() {
+            loadAdminStats();
+            if (currentTab === 'articles') loadArticles();
+            if (currentTab === 'users') loadUsers();
+            if (currentTab === 'waitlist') loadWaitlist();
+        }
+
+        // ================= Stats KPI =================
+        async function loadAdminStats() {
+            try {
+                const res = await adminFetch('/api/admin/stats');
+                const data = await res.json();
+                document.getElementById('kpiAdminUsers').innerText = data.total_users ?? 0;
+                document.getElementById('kpiAdminVerified').innerText = data.verified_users ?? 0;
+                document.getElementById('kpiAdminInterviews').innerText = data.total_interviews ?? 0;
+                document.getElementById('kpiAdminAvgScore').innerText = data.average_score ?? 0;
+                document.getElementById('kpiAdminArticles').innerText = data.total_articles ?? 0;
+                document.getElementById('kpiAdminWaitlist').innerText = data.total_waitlist ?? 0;
+                document.getElementById('kpiAdminProUsers').innerText = data.pro_users ?? 0;
+            } catch (e) {
+                console.error("Stats load error:", e);
+            }
+        }
+
+        // ================= TAB 1: Articles CMS =================
+        async function loadArticles() {
+            try {
+                const res = await fetch(`${API_BASE}/api/articles`);
+                const data = await res.json();
+                cachedArticles = data.articles || [];
+                renderArticles(cachedArticles);
+            } catch (e) {
+                console.error("Articles load error:", e);
+            }
+        }
+
+        function renderArticles(articles) {
+            const tbody = document.getElementById('articlesTableBody');
+            const mobileCards = document.getElementById('articlesCardsMobile');
+            document.getElementById('articlesCountBadge').innerText = `${articles.length} Articles`;
+            tbody.innerHTML = '';
+            mobileCards.innerHTML = '';
+
+            if (!articles || articles.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center py-8 text-xs text-slate-400 font-mono">No articles published yet.</td></tr>`;
+                mobileCards.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 font-mono">No articles published yet.</div>`;
+                return;
+            }
+
+            articles.forEach(art => {
+                // Desktop row
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-glass/80 transition group";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-heading font-bold text-navy max-w-xs truncate" title="${escapeHtml(art.title)}">
+                        ${escapeHtml(art.title)}
+                    </td>
+                    <td class="py-3 px-4">
+                        <span class="font-mono text-[10px] text-crest bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md uppercase font-semibold">
+                            ${escapeHtml(art.category)}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-400">
+                        ${escapeHtml(art.created_at || '')}
+                    </td>
+                    <td class="py-3 px-4 text-right">
+                        <div class="flex items-center justify-end gap-2">
+                            <a href="/article/${encodeURIComponent(art.slug)}" target="_blank" rel="noopener noreferrer"
+                                class="text-xs text-slate-500 hover:text-crest font-semibold px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 transition">
+                                View Live ↗
+                            </a>
+                            <button type="button" onclick="editArticle(${art.id})"
+                                class="text-xs text-crest bg-blue-50 hover:bg-blue-100 border border-blue-200 font-semibold px-2.5 py-1 rounded-lg transition">
+                                Edit
+                            </button>
+                            <button type="button" onclick="deleteArticle(${art.id})"
+                                class="text-xs text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 font-semibold px-2 py-1 rounded-lg transition">
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+
+                // Mobile card
+                const card = document.createElement('div');
+                card.className = "bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-2.5";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <h4 class="font-heading font-bold text-navy text-sm">${escapeHtml(art.title)}</h4>
+                        <span class="font-mono text-[10px] text-crest bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md uppercase font-semibold shrink-0">
+                            ${escapeHtml(art.category)}
+                        </span>
+                    </div>
+                    <p class="text-xs text-slateink line-clamp-2">${escapeHtml(art.summary)}</p>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+                        <span class="font-mono text-slate-400">${escapeHtml(art.created_at || '')}</span>
+                        <div class="flex items-center gap-2">
+                            <a href="/article/${encodeURIComponent(art.slug)}" target="_blank" class="text-slate-500 hover:text-crest font-medium">View ↗</a>
+                            <button type="button" onclick="editArticle(${art.id})" class="text-crest font-semibold">Edit</button>
+                            <button type="button" onclick="deleteArticle(${art.id})" class="text-red-500 font-semibold">Delete</button>
+                        </div>
+                    </div>
+                `;
+                mobileCards.appendChild(card);
+            });
+        }
+
+        function setCategoryQuick(cat) {
+            document.getElementById('artCategoryInput').value = cat;
+        }
+
+        function editArticle(articleId) {
+            const art = cachedArticles.find(a => a.id === articleId);
+            if (!art) return;
+
+            document.getElementById('articleEditId').value = art.id;
+            document.getElementById('artTitleInput').value = art.title;
+            document.getElementById('artCategoryInput').value = art.category;
+            document.getElementById('artSummaryInput').value = art.summary;
+            document.getElementById('artContentInput').value = art.content;
+
+            document.getElementById('formModeBadge').innerText = `Edit Mode (#${art.id})`;
+            document.getElementById('formModeBadge').className = "font-mono text-[10px] font-bold uppercase text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md";
+            document.getElementById('articleFormHeading').innerText = `Update Article: ${art.title}`;
+            document.getElementById('artSubmitBtn').innerText = "Save Article Changes";
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        function resetArticleForm() {
+            document.getElementById('articleEditId').value = '';
+            document.getElementById('artTitleInput').value = '';
+            document.getElementById('artCategoryInput').value = '';
+            document.getElementById('artSummaryInput').value = '';
+            document.getElementById('artContentInput').value = '';
+
+            document.getElementById('formModeBadge').innerText = "Create Mode";
+            document.getElementById('formModeBadge').className = "font-mono text-[10px] font-bold uppercase text-crest bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md";
+            document.getElementById('articleFormHeading').innerText = "Publish New SEO Article or Guide";
+            document.getElementById('artSubmitBtn').innerText = "Publish Article Now";
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+            document.getElementById('artFormAlert').innerText = '';
+        }
+
+        async function submitArticleForm() {
+            const editId = document.getElementById('articleEditId').value;
+            const title = document.getElementById('artTitleInput').value.trim();
+            const category = document.getElementById('artCategoryInput').value.trim();
+            const summary = document.getElementById('artSummaryInput').value.trim();
+            const content = document.getElementById('artContentInput').value.trim();
+            const alertEl = document.getElementById('artFormAlert');
+            const submitBtn = document.getElementById('artSubmitBtn');
+
+            if (!title || !category || !summary || !content) {
+                alertEl.innerText = "All fields are required.";
+                alertEl.className = "text-xs font-semibold text-red-600";
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Saving article...";
+
+            const payload = { title, category, summary, content };
+            const isEdit = Boolean(editId);
+            const url = isEdit ? `/api/admin/articles/${editId}` : '/api/admin/articles';
+            const method = isEdit ? 'PUT' : 'POST';
+
+            try {
+                const res = await adminFetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    alertEl.innerText = isEdit ? "Article updated successfully!" : "Article published live!";
+                    alertEl.className = "text-xs font-semibold text-emerald-600";
+                    resetArticleForm();
+                    loadArticles();
+                    loadAdminStats();
+                } else {
+                    const data = await res.json();
+                    alertEl.innerText = data.detail || "Failed to save article.";
+                    alertEl.className = "text-xs font-semibold text-red-600";
+                }
+            } catch (e) {
+                alertEl.innerText = "Connection or auth error.";
+                alertEl.className = "text-xs font-semibold text-red-600";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = isEdit ? "Save Article Changes" : "Publish Article Now";
+            }
+        }
+
+        async function deleteArticle(articleId) {
+            if (!confirm(`Are you sure you want to delete article #${articleId}?`)) return;
+            try {
+                const res = await adminFetch(`/api/admin/articles/${articleId}`, { method: 'DELETE' });
+                if (res.ok) {
+                    loadArticles();
+                    loadAdminStats();
+                } else {
+                    alert("Failed to delete article.");
+                }
+            } catch (e) {
+                alert("Connection error.");
+            }
+        }
+
+        // ================= TAB 2: Users Management =================
+        function debounceUserSearch() {
+            clearTimeout(userSearchTimer);
+            userSearchTimer = setTimeout(() => {
+                const q = document.getElementById('userSearchInput').value.trim();
+                loadUsers(q);
+            }, 300);
+        }
+
+        async function loadUsers(query = '') {
+            try {
+                const url = query ? `/api/admin/users?q=${encodeURIComponent(query)}` : '/api/admin/users';
+                const res = await adminFetch(url);
+                const data = await res.json();
+                renderUsers(data.users || []);
+            } catch (e) {
+                console.error("Users load error:", e);
+            }
+        }
+
+        function renderUsers(users) {
+            const tbody = document.getElementById('usersTableBody');
+            const mobileCards = document.getElementById('usersCardsMobile');
+            const empty = document.getElementById('noUsersEmpty');
+            const desktopWrap = document.getElementById('usersDesktopWrap');
+            tbody.innerHTML = '';
+            mobileCards.innerHTML = '';
+
+            if (!users || users.length === 0) {
+                desktopWrap.classList.add('hidden');
+                mobileCards.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            desktopWrap.classList.remove('hidden');
+            mobileCards.classList.remove('hidden');
+            empty.classList.add('hidden');
+
+            users.forEach(u => {
+                const isPro = u.plan === 'pro';
+                const planBadge = isPro
+                    ? `<span class="font-mono text-[10px] font-bold uppercase bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full">PRO</span>`
+                    : `<span class="font-mono text-[10px] font-bold uppercase bg-blue-50 text-crest border border-blue-200 px-2 py-0.5 rounded-full">FREE</span>`;
+
+                const providerBadge = u.auth_provider === 'google'
+                    ? `<span class="font-mono text-[10px] bg-red-50 text-red-600 border border-red-200 px-1.5 py-0.5 rounded font-semibold">Google</span>`
+                    : u.auth_provider === 'facebook'
+                        ? `<span class="font-mono text-[10px] bg-blue-50 text-blue-800 border border-blue-200 px-1.5 py-0.5 rounded font-semibold">Facebook</span>`
+                        : `<span class="font-mono text-[10px] bg-slate-100 text-slate-600 border border-slate-200 px-1.5 py-0.5 rounded font-semibold">Email</span>`;
+
+                const verifiedBadge = u.is_verified
+                    ? `<span class="text-emerald-600 text-xs font-semibold">✓ Verified</span>`
+                    : `<span class="text-amber-600 text-xs font-medium">Pending</span>`;
+
+                // Desktop row
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-glass/80 transition group";
+                tr.innerHTML = `
+                    <td class="py-3 px-4">
+                        <div class="font-heading font-bold text-navy">${escapeHtml(u.name)}</div>
+                        <div class="text-xs text-slateink font-mono">${escapeHtml(u.email)}</div>
+                        ${u.phone_number ? `<div class="text-[11px] text-slate-400 font-mono">${escapeHtml(u.phone_number)}</div>` : ''}
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="flex items-center gap-1.5">${providerBadge} ${verifiedBadge}</div>
+                    </td>
+                    <td class="py-3 px-4 text-center font-mono text-xs font-bold text-navy">
+                        ${u.interviews_count}
+                    </td>
+                    <td class="py-3 px-4">
+                        ${planBadge}
+                    </td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-400">
+                        ${escapeHtml(u.created_at)}
+                    </td>
+                    <td class="py-3 px-4 text-right">
+                        <button type="button" onclick="toggleUserPlan(${u.id}, '${isPro ? 'free' : 'pro'}')"
+                            class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition ${isPro ? 'bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-300' : 'bg-purple-50 text-purple-700 hover:bg-purple-100 border-purple-300'}">
+                            ${isPro ? 'Downgrade to Free' : 'Upgrade to Pro ★'}
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+
+                // Mobile card
+                const card = document.createElement('div');
+                card.className = "bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="font-heading font-bold text-navy text-sm">${escapeHtml(u.name)}</div>
+                            <div class="text-xs text-slateink font-mono">${escapeHtml(u.email)}</div>
+                            ${u.phone_number ? `<div class="text-[11px] text-slate-400 font-mono">${escapeHtml(u.phone_number)}</div>` : ''}
+                        </div>
+                        <div>${planBadge}</div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+                        <div class="flex items-center gap-1.5 font-mono text-[11px]">
+                            ${providerBadge}
+                            ${verifiedBadge}
+                            <span class="text-slate-400">• ${u.interviews_count} sessions</span>
+                        </div>
+                        <button type="button" onclick="toggleUserPlan(${u.id}, '${isPro ? 'free' : 'pro'}')"
+                            class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition ${isPro ? 'bg-slate-50 text-slate-600 border-slate-300' : 'bg-purple-50 text-purple-700 border-purple-300'}">
+                            ${isPro ? 'Downgrade to Free' : 'Upgrade to Pro ★'}
+                        </button>
+                    </div>
+                `;
+                mobileCards.appendChild(card);
+            });
+        }
+
+        async function toggleUserPlan(userId, targetPlan) {
+            try {
+                const res = await adminFetch(`/api/admin/users/${userId}/plan`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ plan: targetPlan })
+                });
+                if (res.ok) {
+                    loadUsers(document.getElementById('userSearchInput').value.trim());
+                    loadAdminStats();
+                } else {
+                    alert("Failed to update user plan.");
+                }
+            } catch (e) {
+                alert("Connection error.");
+            }
+        }
+
+        // ================= TAB 3: Pro Waitlist =================
+        async function loadWaitlist() {
+            try {
+                const res = await adminFetch('/api/admin/waitlist');
+                const data = await res.json();
+                renderWaitlist(data.waitlist || []);
+            } catch (e) {
+                console.error("Waitlist load error:", e);
+            }
+        }
+
+        function renderWaitlist(waitlist) {
+            const tbody = document.getElementById('waitlistTableBody');
+            const mobileCards = document.getElementById('waitlistCardsMobile');
+            const empty = document.getElementById('noWaitlistEmpty');
+            const desktopWrap = document.getElementById('waitlistDesktopWrap');
+            document.getElementById('waitlistCountBadge').innerText = `${waitlist.length} leads`;
+            tbody.innerHTML = '';
+            mobileCards.innerHTML = '';
+
+            if (!waitlist || waitlist.length === 0) {
+                desktopWrap.classList.add('hidden');
+                mobileCards.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            desktopWrap.classList.remove('hidden');
+            mobileCards.classList.remove('hidden');
+            empty.classList.add('hidden');
+
+            waitlist.forEach(w => {
+                // Desktop row
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-glass/80 transition group";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-mono text-sm font-semibold text-navy">
+                        ${escapeHtml(w.email)}
+                    </td>
+                    <td class="py-3 px-4 text-xs font-heading font-medium text-slateink">
+                        ${w.target_field ? escapeHtml(w.target_field) : '<span class="text-slate-400 font-mono italic">General</span>'}
+                    </td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-400">
+                        ${escapeHtml(w.created_at)}
+                    </td>
+                    <td class="py-3 px-4 text-right">
+                        <button type="button" onclick="deleteWaitlistEntry(${w.id})"
+                            class="text-xs text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 font-semibold px-2.5 py-1 rounded-lg transition">
+                            Delete
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+
+                // Mobile card
+                const card = document.createElement('div');
+                card.className = "bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-2";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="font-mono text-sm font-semibold text-navy">${escapeHtml(w.email)}</div>
+                            <div class="text-xs text-slateink font-heading mt-0.5">${w.target_field ? escapeHtml(w.target_field) : 'General'}</div>
+                        </div>
+                        <button type="button" onclick="deleteWaitlistEntry(${w.id})" class="text-xs text-red-500 font-semibold">Delete</button>
+                    </div>
+                    <div class="text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-100">
+                        Joined: ${escapeHtml(w.created_at)}
+                    </div>
+                `;
+                mobileCards.appendChild(card);
+            });
+        }
+
+        async function deleteWaitlistEntry(entryId) {
+            if (!confirm(`Are you sure you want to remove waitlist lead #${entryId}?`)) return;
+            try {
+                const res = await adminFetch(`/api/admin/waitlist/${entryId}`, { method: 'DELETE' });
+                if (res.ok) {
+                    loadWaitlist();
+                    loadAdminStats();
+                } else {
+                    alert("Failed to delete waitlist entry.");
+                }
+            } catch (e) {
+                alert("Connection error.");
+            }
+        }
+
+        async function downloadWaitlistCSV() {
+            try {
+                const res = await adminFetch('/api/admin/waitlist/export');
+                if (!res.ok) {
+                    alert("Could not export CSV.");
+                    return;
+                }
+                const blob = await res.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `interviewcrest-pro-waitlist-${new Date().toISOString().slice(0, 10)}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            } catch (e) {
+                alert("Failed to download CSV.");
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // ================= Initialize =================
+        window.addEventListener('DOMContentLoaded', () => {
+            const pass = getAdminPass();
+            if (pass) {
+                showDashboard();
+                loadAdminStats();
+                loadArticles();
+            } else {
+                showLoginGate();
+            }
+        });
+    </script>
+</body>
+</html>

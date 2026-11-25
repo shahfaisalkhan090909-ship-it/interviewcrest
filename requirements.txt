@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+requests
+python-dotenv
+pydantic
+sqlalchemy
+psycopg2-binary
+psycopg[binary]
+bcrypt
+PyJWT
+httpx
+email-validator
+edge-tts
+gTTS
+python-multipart
